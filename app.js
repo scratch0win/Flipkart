@@ -30,14 +30,14 @@ function render(){
  const p=promoSlides[slide];
  document.getElementById("app").innerHTML=`
  <div class="fk-orange-head">
-  <div class="fk-shortcuts"><button class="fk-short active"><b>f</b><strong>Flipkart</strong></button><button class="fk-short"><b>🏷️</b><strong>Value 365</strong></button><button class="fk-short"><b>✈️</b><strong>Travel</strong></button><button class="fk-short"><b>🛒</b><strong>Grocery</strong></button></div>
-  <div class="fk-location"><span>📍</span><b>Deliver to your location</b><span>⌄</span><button>✨</button><button>⚡ 0</button></div>
+  <div class="fk-shortcuts"><button class="fk-short active"><b class="fk-logo-mark">f</b><strong>Flipkart</strong></button><button class="fk-short"><b>🏷️</b><strong>Value 365</strong></button><button class="fk-short"><b>✈️</b><strong>Travel</strong></button><button class="fk-short"><b>🛒</b><strong>Grocery</strong></button></div>
+  <div class="fk-location"><span>📍</span><b>86, G oghata Road, Patikabari, Near ...</b><span>⌄</span><button aria-label="Rewards">✦</button><button>⚡ 0</button></div>
   <div class="fk-search-row"><div class="searchbox">${svg("search")}<input id="search-mobile" placeholder="Search for products, brands and more" value="${esc(query)}"><span class="mic">🎙</span></div><button class="scan">▦</button></div>
   <nav class="category-nav fk-cats">${cats.map(([n,e])=>'<button class="'+(active===n?"active":"")+'" data-category="'+n+'"><span>'+e+'</span>'+n+'</button>').join("")}</nav>
-  <div class="fk-main-banner"><div class="buy-stamp">BUY<br>BUY<br>2026</div><div><b>STARTS 5TH DEC</b><strong>Early Access on 4th Dec</strong><small>for Plus & BLACK members</small></div><div class="gift-box">🎁</div><span class="banner-arrow">➜</span></div>
+  <div class="fk-main-banner"><div class="buy-stamp"><span>BUY</span><span>BUY</span><strong>2026</strong></div><div><b>STARTS 5TH DEC</b><strong>Early Access on 4th Dec</strong><small>for Plus & BLACK members</small></div><div class="gift-box" aria-hidden="true">📦</div><span class="banner-arrow">➜</span></div>
  </div>
  <main class="fk-home"><section class="fk-white-panel"><div class="panel-handle"></div>
-  <div class="fk-carousel"><div class="carousel-copy"><span>BUY BUY 2026</span><h2>${p.title}</h2><b>${p.deal}</b><small>${p.sub}</small><label>HDFC BANK　10% Instant Discount*</label></div><div class="carousel-product">${p.emoji}</div></div>
+  <div class="fk-carousel"><div class="carousel-copy"><span>BUY BUY 2026</span><h2>${p.title}</h2><b>${p.deal}</b><small>${p.sub}</small><label>HDFC BANK　10% Instant Discount*</label></div><div class="carousel-product"><img src="${esc(featured[0]?.image||"")}" alt="Featured deal"></div></div>
   <div class="fk-dots"><button data-slide="0" class="${slide===0?"on":""}"></button><button data-slide="1" class="${slide===1?"on":""}"></button><button data-slide="2" class="${slide===2?"on":""}"></button></div>
   <section class="fk-orange-shelf"><h2>Tanbir, still looking for these?</h2><div class="fk-small-products">${featured.slice(0,6).map(p=>'<button class="fk-small-product" data-product="'+esc(p.id)+'"><div><img src="'+esc(p.image)+'" alt="'+esc(p.name)+'"></div><b>'+esc(p.name)+'</b><strong>'+money(p.price)+'</strong></button>').join("")}</div></section>
   <section class="fk-orange-shelf fk-wishlist-shelf"><h2>Add to your wishlist</h2><div class="fk-wish-grid">${products.slice(0,4).map(p=>'<button class="fk-wish-card" data-product="'+esc(p.id)+'"><div><img src="'+esc(p.image)+'" alt="'+esc(p.name)+'"></div><span>'+(p.category==="Electronics"?"Top Sellers":"Grab Or Gone")+'</span><b>'+(p.old?"Under "+money(p.old):"Explore deals")+'</b></button>').join("")}</div></section>

@@ -14,7 +14,7 @@ const fallbackProducts = [
 const categoryData = [
   ["Minutes","⚡"],["Fashion","👕"],["Mobiles","📱"],["Electronics","🎧"],["Beauty","🧴"],["Home","🏠"],["Grocery","🥬"],["Appliances","🧺"]
 ];
-let products = [...fallbackProducts], activeCategory = "All", searchTerm = "", cart = JSON.parse(localStorage.getItem("fk-cart") || "[]"), wishlist = JSON.parse(localStorage.getItem("fk-wishlist") || "[]"), slide = 0;
+let products = [...fallbackProducts], activeCategory = "All", searchTerm = "", cart = JSON.parse(localStorage.getItem("fk-cart") || "[]"), wishlist = JSON.parse(localStorage.getItem("fk-wishlist") || "[]"), slide = 0, heroTimer = null;
 const money = n => "₹" + Number(n || 0).toLocaleString("en-IN");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function save(){ localStorage.setItem("fk-cart",JSON.stringify(cart)); localStorage.setItem("fk-wishlist",JSON.stringify(wishlist)); }
@@ -41,14 +41,14 @@ function shelf(title,subtitle,list){
  return '<section class="shelf"><div class="shelf-heading"><div><h2>'+title+'</h2>'+(subtitle?'<p>'+subtitle+'</p>':'')+'</div><button class="view-all" data-category="'+esc(title.includes("Fashion")?"Fashion":"All")+'">View all <span>›</span></button></div><div class="product-rail">'+list.map(productCard).join("")+'</div></section>';
 }
 function render(){
- const admin=location.pathname.startsWith("/admin");
+ const admin=/(?:^|\/)admin\/?$/.test(location.pathname);
  if(admin){renderAdmin();return;}
  const filtered=products.filter(p=>(activeCategory==="All"||p.category.toLowerCase()===activeCategory.toLowerCase()) && (!searchTerm || p.name.toLowerCase().includes(searchTerm.toLowerCase()) || p.category.toLowerCase().includes(searchTerm.toLowerCase())));
  const chosen=filtered.length?filtered:products;
  document.getElementById("app").innerHTML=`
- <div class="topline"><span>Explore</span><span>Value picks</span><span>Fashion</span><span>Grocery</span><span>Minutes</span></div>
- <header class="main-header"><a class="brand" href="/" aria-label="Flipkart home"><span>Flipkart</span><small>Explore <b>Plus</b></small></a><div class="searchbox">${icon("search")}<input id="search" placeholder="Search for products, brands and more" value="${esc(searchTerm)}"><button id="clear-search" aria-label="Clear search">×</button></div><div class="header-actions"><button data-nav="account">${icon("user")}<span>Account</span></button><button data-nav="wishlist">${icon("heart")}<span>Wishlist</span></button><button data-nav="cart">${icon("cart")}<span>Cart <i>${cart.length}</i></span></button></div></header>
- <div class="mobile-search"><div class="searchbox">${icon("search")}<input id="search-mobile" placeholder="Search for products, brands and more" value="${esc(searchTerm)}"></div></div>
+ <div class="topline"><span>Value 365</span><span>Travel</span><span>Grocery</span><span>Minutes</span></div>
+ <header class="main-header"><a class="brand" href="./" aria-label="Flipkart home"><span>Flipkart</span><small>Explore <b>Plus</b></small></a><div class="searchbox">${icon("search")}<input id="search" placeholder="Search for products, brands and more" value="${esc(searchTerm)}"><button id="clear-search" aria-label="Clear search">×</button></div><div class="header-actions"><button data-nav="account">${icon("user")}<span>Account</span></button><button data-nav="wishlist">${icon("heart")}<span>Wishlist</span></button><button data-nav="cart">${icon("cart")}<span>Cart <i>${cart.length}</i></span></button></div></header>
+ <div class="delivery-strip"><span>⌖</span><div><small>Deliver to</small><b>Choose your location</b></div><button id="set-location">Change</button></div><div class="mobile-search"><div class="searchbox">${icon("search")}<input id="search-mobile" placeholder="Search for products, brands and more" value="${esc(searchTerm)}"></div></div>
  <nav class="category-nav">${categoryData.map(([name,emoji])=>'<button class="'+(activeCategory===name?'active':'')+'" data-category="'+name+'"><span>'+emoji+'</span>'+name+'</button>').join("")}</nav>
  <main>
  <section class="hero-wrap"><div class="hero-copy"><span class="eyebrow">THE BIG SAVING DAYS</span><h1>Make every day<br><em>a little brighter.</em></h1><p>Discover deals across the things you love.</p><button class="primary-cta" data-category="All">Explore deals <b>→</b></button></div><div class="hero-art"><div class="hero-orbit"></div><div class="hero-product hero-one">🎧</div><div class="hero-product hero-two">⌚</div><div class="hero-product hero-three">👟</div><div class="hero-sticker">TOP<br>DEALS</div></div><div class="hero-dots"><button data-slide="0" class="${slide===0?'on':''}"></button><button data-slide="1" class="${slide===1?'on':''}"></button><button data-slide="2" class="${slide===2?'on':''}"></button></div></section>
@@ -62,17 +62,19 @@ function render(){
  ${shelf("Recommended for you","More discoveries picked for you",products.slice().reverse().slice(0,6))}
  <section class="trust-row"><div><b>Shop with confidence</b><p>Product availability, shipping and return terms will be shown before an order is confirmed.</p></div><span>✓</span></section>
  </main>
- <footer><div class="footer-brand">Flipkart</div><div class="footer-links"><a href="#about">About</a><a href="#help">Help Centre</a><a href="#returns">Returns</a><a href="/admin">Admin</a></div><small>© 2026 Flipkart Storefront Preview</small></footer>
- <nav class="bottom-nav"><button class="active" data-nav="home">⌂<small>Home</small></button><button data-nav="explore">◉<small>Explore</small></button><button data-nav="categories">${icon("grid")}<small>Categories</small></button><button data-nav="account">${icon("user")}<small>Account</small></button><button data-nav="cart">${icon("cart")}<small>Cart</small><i>${cart.length}</i></button></nav>
+ <footer><div class="footer-brand">Flipkart</div><div class="footer-links"><a href="#about">About</a><a href="#help">Help Centre</a><a href="#returns">Returns</a></div><small>© 2026 Flipkart Storefront Preview</small></footer>
+ <nav class="bottom-nav"><button class="active" data-nav="home">⌂<small>Home</small></button><button data-nav="play">▶<small>Play</small></button><button data-nav="categories">${icon("grid")}<small>Categories</small></button><button data-nav="account">${icon("user")}<small>Account</small></button><button data-nav="cart">${icon("cart")}<small>Cart</small><i>${cart.length}</i></button></nav>
  <div id="toast" class="toast" role="status"></div><div id="modal-root"></div>`;
  bind();
 }
 function toast(msg){const t=document.getElementById("toast");if(!t)return;t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200);}
 function bind(){
+ if(heroTimer) clearInterval(heroTimer); heroTimer=setInterval(()=>{const dots=[...document.querySelectorAll("[data-slide]")];if(dots.length)dots[(slide+1)%3].click();},5000);
+ document.getElementById("set-location")?.addEventListener("click",()=>toast("Delivery location selection will be enabled with customer accounts."));
  document.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>{activeCategory=b.dataset.category;render();window.scrollTo({top:0,behavior:"smooth"});}));
  document.querySelectorAll("[data-wish]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const id=b.dataset.wish;wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];save();render();toast(wishlist.includes(id)?"Saved to wishlist":"Removed from wishlist");}));
  document.querySelectorAll("[data-product]").forEach(b=>b.addEventListener("click",()=>showProduct(b.dataset.product)));
- document.querySelectorAll("[data-nav]").forEach(b=>b.addEventListener("click",()=>{const n=b.dataset.nav;if(n==="home"){activeCategory="All";searchTerm="";render();window.scrollTo(0,0);}else if(n==="explore"||n==="categories"){document.querySelector(".category-tiles")?.scrollIntoView({behavior:"smooth"});}else if(n==="cart"){showCart();}else if(n==="wishlist"){showWishlist();}else if(n==="account"){toast("Customer account sign-in will be enabled in the next setup step.");}}));
+ document.querySelectorAll("[data-nav]").forEach(b=>b.addEventListener("click",()=>{const n=b.dataset.nav;if(n==="home"){activeCategory="All";searchTerm="";render();window.scrollTo(0,0);}else if(n==="play"){toast("The Play section will be added in a later update.");}else if(n==="categories"){document.querySelector(".category-tiles")?.scrollIntoView({behavior:"smooth"});}else if(n==="cart"){showCart();}else if(n==="wishlist"){showWishlist();}else if(n==="account"){toast("Customer account sign-in will be enabled in the next setup step.");}}));
  ["search","search-mobile"].forEach(id=>{const el=document.getElementById(id);el?.addEventListener("input",e=>{searchTerm=e.target.value;const other=document.getElementById(id==="search"?"search-mobile":"search");if(other)other.value=searchTerm;const pos=window.scrollY;render();window.scrollTo(0,pos);});});
  document.getElementById("clear-search")?.addEventListener("click",()=>{searchTerm="";render();});
  document.querySelectorAll("[data-slide]").forEach(b=>b.addEventListener("click",()=>{slide=Number(b.dataset.slide);document.querySelectorAll("[data-slide]").forEach(x=>x.classList.toggle("on",x===b));const hero=document.querySelector(".hero-wrap");if(hero){hero.dataset.slide=slide;hero.querySelector("h1").innerHTML=slide===0?'Make every day<br><em>a little brighter.</em>':slide===1?'Find your next<br><em>favourite thing.</em>':'Little joys,<br><em>big discoveries.</em>';}}));

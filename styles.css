@@ -88,3 +88,15 @@
  .fk-carousel{height:220px}.carousel-product{height:165px}
  .fk-wish-card>div{height:150px}.fk-bottom{width:78%}
 }
+
+/* Additional reference sections */
+.fk-finance-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:22px 0;padding:14px;background:#f3f7ff;border-radius:16px}
+.fk-finance-shortcuts button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:#fff;border:1px solid #e8edf5;border-radius:12px;padding:13px 5px;text-align:center;color:#26364b}
+.fk-finance-shortcuts span{font-size:25px}.fk-finance-shortcuts b{font-size:11px}.fk-finance-shortcuts small{font-size:9px;color:#8290a2}
+.fk-live-promo{display:flex;align-items:center;justify-content:space-between;margin:20px 0;padding:23px 20px;border-radius:17px;color:#fff;background:linear-gradient(115deg,#202c52,#5635a4 65%,#a54ad1);overflow:hidden}
+.fk-live-promo small{font-size:9px;letter-spacing:1.5px;font-weight:850}.fk-live-promo h2{font-size:21px;margin:8px 0}.fk-live-promo p{font-size:11px;margin:0;opacity:.85}.fk-live-promo>span{width:54px;height:54px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#6338a5;font-size:22px}
+.fk-product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fk-product-grid .product-card{min-width:0;border:1px solid #edf0f4;border-radius:12px;overflow:hidden;background:#fff}
+.fk-footer{margin:26px -4.5% -105px;padding:30px 22px 115px;background:#172337;color:#fff;text-align:center}
+.fk-footer>b{font-size:24px;font-style:italic}.fk-footer p{font-size:11px;color:#c2ccda}.fk-footer small{font-size:9px;color:#91a0b4}
+@media(max-width:760px){.fk-finance-shortcuts{gap:7px;padding:10px}.fk-finance-shortcuts button{padding:11px 3px}.fk-finance-shortcuts b{font-size:10px}.fk-live-promo{padding:19px 16px}.fk-live-promo h2{font-size:18px}.fk-product-grid{gap:8px}.fk-product-grid .product-photo{height:145px}.fk-footer{margin-bottom:-105px}}

@@ -187,3 +187,47 @@
  .fk-small-product>div{height:145px}
  .fk-wish-card>div{height:190px}
 }
+
+/* Screenshot proportion correction */
+@media(max-width:760px){
+ .fk-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;padding:0 13px 11px}
+ .fk-short{height:76px;min-width:0;border-radius:14px;background:#fff;color:#202124}
+ .fk-short.active{background:#fff;border:0;box-shadow:0 3px 9px #8c320033}
+ .fk-short strong{font-size:12px;white-space:nowrap}
+ .fk-location{width:calc(100% - 26px);margin:0 13px 10px;height:46px}
+ .fk-search-row{padding:0 13px 9px;gap:9px}
+ .fk-search-row .searchbox{height:52px;border-radius:11px}
+ .fk-cats{height:73px;justify-content:flex-start;gap:21px;padding:7px 15px 10px}
+ .fk-cats button{min-width:48px;font-size:11px}
+ .fk-cats button span{font-size:25px}
+ .fk-main-banner{height:205px;padding:14px 18px}
+ .fk-main-banner>div.main-banner-copy{max-width:58%}
+ .main-banner-copy>strong{font-size:19px}
+ .gift-box{font-size:58px}
+ .fk-white-panel{padding:12px 13px 110px}
+ .fk-carousel{height:205px;padding:15px 16px;border-radius:14px}
+ .carousel-copy{max-width:59%;gap:5px}
+ .carousel-copy h2{font-size:20px}
+ .carousel-product{height:165px;width:40%}
+ .fk-orange-shelf{padding:18px 14px 15px;margin:15px 0 18px;border-radius:14px}
+ .fk-orange-shelf h2{font-size:19px;margin-bottom:14px}
+ .fk-small-products{grid-auto-columns:132px;gap:10px}
+ .fk-small-product{padding:8px;border-radius:11px}
+ .fk-small-product>div{height:116px;border-radius:9px}
+ .fk-wish-grid{gap:10px}
+ .fk-wish-card{padding:9px;border-radius:11px}
+ .fk-wish-card>div{height:155px;border-radius:9px}
+ .fk-wish-card b{font-size:14px}
+ .fk-deal-row{margin:20px 0}
+ .fk-deal-row h2{font-size:19px;margin-bottom:13px}
+ .fk-product-grid{gap:9px}
+ .fk-product-grid .product-photo{height:145px}
+ .fk-bottom{left:3%;width:79%;height:62px;bottom:12px}
+ .fk-ai{width:54px;height:54px;bottom:15px}
+}
+@media(min-width:761px){
+ .fk-short{background:#fff}
+ .fk-short.active{background:#fff;border:0}
+ .fk-main-banner{height:230px}
+ .fk-carousel{height:285px}
+}

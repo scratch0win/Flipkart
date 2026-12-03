@@ -100,3 +100,90 @@
 .fk-footer{margin:26px -4.5% -105px;padding:30px 22px 115px;background:#172337;color:#fff;text-align:center}
 .fk-footer>b{font-size:24px;font-style:italic}.fk-footer p{font-size:11px;color:#c2ccda}.fk-footer small{font-size:9px;color:#91a0b4}
 @media(max-width:760px){.fk-finance-shortcuts{gap:7px;padding:10px}.fk-finance-shortcuts button{padding:11px 3px}.fk-finance-shortcuts b{font-size:10px}.fk-live-promo{padding:19px 16px}.fk-live-promo h2{font-size:18px}.fk-product-grid{gap:8px}.fk-product-grid .product-photo{height:145px}.fk-footer{margin-bottom:-105px}}
+
+
+/* Focused storefront refinement: compact app-like hierarchy and cleaner campaign cards */
+@media(max-width:760px){
+ .fk-orange-head{padding-top:8px;background:linear-gradient(155deg,#ff9d00 0%,#ff7800 45%,#f04b00 100%)}
+ .fk-shortcuts{gap:8px;padding:0 12px 10px}
+ .fk-short{height:68px;border-radius:13px;box-shadow:0 2px 5px #8c320033}
+ .fk-short strong{font-size:12px;font-style:normal;letter-spacing:-.2px}
+ .fk-short b{font-size:25px}
+ .fk-location{width:calc(100% - 24px);margin:0 12px 9px;min-height:40px;height:44px;border:1px solid #ffffff45;border-radius:9px;background:#b94b08;color:#fff;display:flex;align-items:center;gap:9px;padding:5px 9px;text-align:left}
+ .fk-location>span:first-child{font-size:20px}
+ .fk-location .location-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:1px}
+ .fk-location .location-copy small{font-size:9px;opacity:.8;line-height:1}
+ .fk-location .location-copy b{font-size:12px;font-weight:700;white-space:nowrap}
+ .fk-location .location-reward,.fk-location .location-points{font-size:12px;background:#963900;border-radius:7px;padding:6px}
+ .fk-search-row{padding:0 12px 8px;gap:7px}
+ .fk-search-row .searchbox{height:48px;border-radius:9px;box-shadow:0 1px 4px #8b350033}
+ .fk-search-row .searchbox input{font-size:14px}
+ .fk-search-row .mic{font-size:16px}
+ .scan{font-size:27px;width:38px}
+ .fk-cats{height:67px;gap:0;justify-content:space-between;padding:6px 10px 9px;overflow-x:auto}
+ .fk-cats button{flex:0 0 auto;min-width:52px;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px}
+ .fk-cats button span{font-size:22px}
+ .fk-cats button.active:after{bottom:-10px;height:3px}
+ .fk-main-banner{height:184px;padding:13px 18px;justify-content:space-between;text-align:left}
+ .buy-stamp{width:66px;height:86px;border-width:3px;border-radius:12px}
+ .buy-stamp span{font-size:15px}.buy-stamp strong{font-size:19px}
+ .fk-main-banner>div.main-banner-copy{max-width:57%;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+ .main-banner-copy>b{font-size:13px;color:#fff;text-shadow:0 1px 2px #8d3300}
+ .main-banner-copy>strong{font-size:18px;line-height:1.08;color:#fff}
+ .main-banner-copy>small{font-size:10px;line-height:1.2}
+ .main-banner-copy .banner-cta{margin-top:4px;padding:6px 10px;border-radius:5px;background:#ffe500;color:#173e85;font-size:9px;font-weight:900}
+ .gift-box{font-size:51px}
+ .banner-arrow{display:none}
+ .fk-white-panel{padding:10px 12px 105px;border-radius:16px 16px 0 0}
+ .panel-handle{margin-bottom:13px;width:35px;height:4px}
+ .fk-carousel{height:178px;padding:13px 14px;border-radius:12px}
+ .carousel-copy{max-width:57%;gap:4px}
+ .carousel-copy>span{font-size:8px;padding:4px 6px;border-radius:2px}
+ .carousel-copy h2{font-size:18px;margin:3px 0 0}
+ .carousel-copy>b{font-size:15px}
+ .carousel-copy small{font-size:10px}
+ .carousel-copy label{font-size:7px;margin-top:5px;white-space:normal}
+ .carousel-product{height:145px;width:42%}
+ .fk-dots{padding:10px 0 13px}
+ .fk-dots button{height:4px;width:15px}.fk-dots button.on{width:28px}
+ .fk-orange-shelf{border-radius:12px;padding:15px 12px 12px;margin:13px 0 16px}
+ .fk-orange-shelf h2{font-size:17px;margin-bottom:12px}
+ .fk-small-products{grid-auto-columns:116px;gap:8px}
+ .fk-small-product{border-radius:9px;padding:7px;gap:4px}
+ .fk-small-product>div{height:100px;border-radius:7px}
+ .fk-small-product b{font-size:10px}
+ .fk-small-product strong{font-size:12px}
+ .fk-wish-grid{gap:8px}
+ .fk-wish-card{border-radius:9px;padding:7px;gap:5px}
+ .fk-wish-card>div{height:132px;border-radius:7px}
+ .fk-wish-card span{font-size:10px}
+ .fk-wish-card b{font-size:13px}
+ .fk-deal-row{margin:18px 0}
+ .fk-deal-row h2{font-size:17px;margin-bottom:10px}
+ .fk-finance-shortcuts{margin:16px 0;border-radius:10px}
+ .fk-live-promo{margin:15px 0;border-radius:10px}
+ .fk-live-promo h2{font-size:16px}
+ .fk-product-grid{gap:7px}
+ .fk-product-grid .product-photo{height:120px}
+ .fk-product-grid .product-info h3{font-size:10px}
+ .fk-footer{margin-left:-12px;margin-right:-12px}
+ .fk-bottom{left:3%;width:80%;height:58px;bottom:10px}
+ .fk-bottom button span{font-size:22px}
+ .fk-bottom small{font-size:9px}
+ .fk-ai{width:52px;height:52px;right:2%;bottom:13px}
+}
+@media(min-width:761px){
+ .fk-orange-head{padding-top:14px}
+ .fk-shortcuts{max-width:900px;grid-template-columns:repeat(4,150px);justify-content:center}
+ .fk-short{height:82px;border-radius:12px}
+ .fk-location{max-width:900px;margin-left:auto;margin-right:auto;border-radius:8px}
+ .fk-search-row{max-width:900px}
+ .fk-cats{max-width:900px;margin:auto;justify-content:space-between}
+ .fk-main-banner{max-width:1200px;margin:0 auto;height:220px;border-radius:0 0 12px 12px}
+ .fk-white-panel{margin-top:0}
+ .fk-carousel{max-width:1140px;margin:0 auto;height:270px;border-radius:14px}
+ .fk-orange-shelf{border-radius:14px}
+ .fk-small-products{grid-auto-columns:170px}
+ .fk-small-product>div{height:145px}
+ .fk-wish-card>div{height:190px}
+}

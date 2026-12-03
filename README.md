@@ -7,10 +7,15 @@ Mobile-first storefront foundation for the Flipkart project.
 - Separate `/admin` dashboard shell.
 - Supabase public catalogue connection using a browser-safe publishable key.
 - Initial database migration under `supabase/migrations/`.
-- Netlify SPA redirects.
+- GitHub Pages deployment workflow and SPA fallback for the `/admin` route.
 
-## Deploy
-Deploy this repository to Netlify with the publish directory set to the repository root. This is a static site and does not need a build command.
+## Deploy without Netlify
+1. Open repository **Settings → Pages**.
+2. Under **Build and deployment → Source**, select **GitHub Actions**.
+3. Push to `main`; `.github/workflows/pages.yml` publishes the static storefront.
+4. The public project site will be `https://scratch0win.github.io/Flipkart/` after the first successful deployment.
+
+The frontend is hosted by GitHub Pages. Supabase remains the database/auth/backend; it does not host this static frontend.
 
 ## Supabase
 Project ref: `zexzrkaiqrlabnvkmvsn`

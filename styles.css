@@ -23,3 +23,10 @@
 .fk-short b{font-size:25px;}
 .fk-short strong{font-size:12px;}
 .fk-short .fk-logo-mark{font-size:25px;}
+
+/* Further narrow the four top shortcut cards */
+.fk-shortcuts{grid-template-columns:repeat(4,58px)!important;gap:8px!important;justify-content:center!important;}
+.fk-short{width:58px!important;height:78px!important;padding:0 2px!important;border-radius:10px!important;}
+.fk-short b{font-size:23px!important;}
+.fk-short strong{font-size:10px!important;letter-spacing:-.2px;}
+.fk-short .fk-logo-mark{font-size:23px!important;}

@@ -45,14 +45,6 @@ function render(){
  </div>
  <main class="fk-home"><div class="fk-white-panel">
   <div class="panel-handle"></div>
-  <nav class="fk-service-shortcuts" aria-label="Flipkart services">
-   <button type="button"><span>💳</span><b>Credit Card</b></button>
-   <button type="button"><span>🛍️</span><b>Flipkart EMI</b></button>
-   <button type="button"><span>🟡</span><b>Pay Later</b></button>
-   <button type="button"><span>💰</span><b>Loans</b></button>
-   <button type="button"><span>🚆</span><b>Trains</b></button>
-   <button type="button"><span>✈️</span><b>Travel</b></button>
-  </nav>
   <section class="fk-carousel" aria-label="Featured offers"><div class="carousel-copy"><span>TOP PICKS FOR YOU</span><h2>${p.title}</h2><b>${p.deal}</b><small>${p.sub}</small><label>EXPLORE THE COLLECTION <i>›</i></label></div><div class="carousel-product"><img src="${esc(featured[0]?.image||"")}" alt="${esc(featured[0]?.name||"Featured product")}"><span class="carousel-orbit">${p.emoji}</span></div></section>
   <div class="fk-dots"><button data-slide="0" class="${slide===0?'on':''}" aria-label="Offer 1"></button><button data-slide="1" class="${slide===1?'on':''}" aria-label="Offer 2"></button><button data-slide="2" class="${slide===2?'on':''}" aria-label="Offer 3"></button></div>
   <section class="fk-orange-shelf"><div class="shelf-title-line"><div><small>JUST FOR YOU</small><h2>Tanbir, still looking for these?</h2></div><span class="shelf-spark">✦</span></div><div class="fk-small-products">${featured.slice(0,6).map(p=>'<button class="fk-small-product" data-product="'+esc(p.id)+'"><div><img loading="lazy" src="'+esc(p.image)+'" alt="'+esc(p.name)+'"></div><b>'+esc(p.name)+'</b><strong>'+money(p.price)+'</strong></button>').join("")}</div></section>

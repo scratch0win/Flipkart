@@ -15,7 +15,7 @@ Mobile-first storefront foundation for the Flipkart project.
 3. Push to `main`; `.github/workflows/pages.yml` publishes the static storefront.
 4. The public project site will be `https://scratch0win.github.io/Flipkart/` after the first successful deployment.
 
-The frontend is hosted by GitHub Pages. Supabase remains the database/auth/backend; it does not host this static frontend.
+The frontend is hosted by Cloudflare Pages (production project: flipkart). Supabase remains the database/auth/backend; it does not host this static frontend.
 
 ## Supabase
 Project ref: `zexzrkaiqrlabnvkmvsn`

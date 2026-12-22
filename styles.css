@@ -169,3 +169,9 @@
 .admin-product-row button{padding:7px 9px;flex:0 0 auto}
 .admin-product-row .admin-delete{background:#fff0f0;color:#b42318}
 @media(max-width:420px){.admin-product-form{gap:9px;padding:10px}.admin-product-row{gap:6px}.admin-product-row>img{width:42px;height:48px}.admin-product-row button{padding:7px;font-size:10px}}
+
+
+.admin-icon-btn{width:34px;height:34px;display:grid;place-items:center;padding:0!important;border-radius:9px;background:#eaf1ff!important;color:#1858bb!important;font-size:20px!important;line-height:1}
+.admin-icon-btn.admin-delete{background:#fff0f0!important;color:#bd2424!important;font-size:17px!important}
+.admin-product-row{gap:9px}
+.admin-product-row .admin-product-copy{padding-right:3px}

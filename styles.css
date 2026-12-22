@@ -74,3 +74,18 @@
 .pdp-buybar{position:fixed;bottom:0;left:0;right:0;z-index:8;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #ddd;box-shadow:0 -2px 10px #0000000a}.pdp-buybar button{flex:1;min-height:50px;border-radius:13px;border:1px solid #d5d5d5;background:#fff;color:#111;font-weight:750;font-size:15px}.pdp-buybar #pdp-buy{background:#ffe500;border-color:#ffe500}.pdp-buybar small{display:block;font-size:12px;font-weight:600}
 @media(min-width:760px){.product-detail-page{max-width:760px;left:50%;right:auto;transform:translateX(-50%);width:100%;box-shadow:0 0 0 100vmax #0007}.pdp-gallery-image{height:480px}.pdp-buybar{left:50%;right:auto;transform:translateX(-50%);width:100%;max-width:760px}}
 @media(max-width:380px){.pdp-price-line strong:last-child{font-size:23px}.pdp-offer-heading b{font-size:16px}.pdp-related-card{flex-basis:135px}.pdp-related-card>div{height:135px}}
+
+
+/* User-requested: make home product thumbnails slightly portrait, not square */
+@media(max-width:760px){
+  .fk-small-product>div{height:132px!important;}
+  .fk-wish-card>div{height:150px!important;}
+  .product-photo{height:150px!important;}
+}
+@media(min-width:761px){
+  .fk-small-product>div{height:150px!important;}
+  .fk-wish-card>div{height:175px!important;}
+  .product-photo{height:170px!important;}
+}
+/* Remove the finance shortcut strip from the home page */
+.fk-finance-shortcuts{display:none!important;}

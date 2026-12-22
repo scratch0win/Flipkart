@@ -239,3 +239,51 @@
  .pdp-product-summary h1{font-size:15px}
  .pdp-price-line strong:last-child{font-size:23px}
 }
+
+
+/* Product detail page — tighter Flipkart mobile-app layout */
+.product-detail-page{background:#fff!important;color:#212121!important}
+.pdp-topbar{height:54px!important;background:#2874f0!important;padding:0 12px!important;gap:13px!important;box-shadow:0 1px 3px #0002!important}
+.pdp-topbar strong{font-size:16px!important;font-weight:600!important}
+.pdp-topbar button{width:32px!important;height:36px!important;font-size:25px!important}
+.pdp-content{max-width:100%!important;background:#fff!important}
+.pdp-gallery{padding:0!important;border-bottom:1px solid #e8e8e8!important}
+.pdp-gallery-image{height: min(112vw,470px)!important;min-height:300px!important;max-height:470px!important;background:#fff!important;padding:12px 18px 4px!important}
+.pdp-gallery-image img{padding:0!important;object-fit:contain!important}
+.pdp-badge{left:12px!important;bottom:12px!important;background:#2874f0!important}
+.pdp-gallery-dots{padding:9px 12px 12px!important;border:0!important}
+.pdp-product-summary{padding:13px 16px 16px!important;border-bottom:8px solid #f1f3f6!important}
+.pdp-brand{font-size:11px!important;color:#878787!important;letter-spacing:.35px!important}
+.pdp-product-summary h1{font-size:16px!important;line-height:1.4!important;font-weight:400!important;margin:5px 0 9px!important}
+.pdp-rating{margin:8px 0 13px!important;gap:7px!important}
+.pdp-rating b{font-size:11px!important;border-radius:3px!important;padding:4px 6px!important}
+.pdp-rating span{font-size:11px!important;color:#878787!important}
+.pdp-price-line{display:flex!important;flex-direction:row-reverse!important;justify-content:flex-end!important;align-items:center!important;gap:9px!important}
+.pdp-price-line strong:last-child{font-size:25px!important;font-weight:700!important}
+.pdp-price-line del{font-size:14px!important}
+.pdp-discount{font-size:13px!important;font-weight:700!important}
+.pdp-fee{font-size:11px!important;margin-top:6px!important}
+.pdp-offer-panel{margin:0!important;padding:15px 16px 16px!important;border:0!important;border-bottom:8px solid #f1f3f6!important;border-radius:0!important;background:#fff!important}
+.pdp-offer-heading{padding:0 0 9px!important}
+.pdp-offer-heading>span{font-size:10px!important;letter-spacing:.3px!important}
+.pdp-offer-heading b{font-size:15px!important}
+.pdp-offer-heading small{font-size:10px!important}
+.pdp-offer-panel article{margin:7px 0 0!important;padding:10px 11px 10px 14px!important;border:1px solid #e9edf2!important;border-radius:5px!important;box-shadow:none!important}
+.pdp-offer-panel article b{font-size:12px!important}
+.pdp-offer-panel article p{font-size:11px!important}
+.pdp-delivery,.pdp-info-block{margin:0!important;padding:16px!important;border:0!important;border-bottom:8px solid #f1f3f6!important}
+.pdp-info-block h2,.pdp-delivery h2,.pdp-related h2{font-size:16px!important;font-weight:600!important;margin-bottom:11px!important}
+.pdp-delivery div{padding:10px 11px!important;margin-top:6px!important;font-size:12px!important;border-radius:4px!important}
+.pdp-info-block p{font-size:12px!important;line-height:1.55!important}
+.pdp-tabs{gap:7px!important}
+.pdp-tabs button{border-radius:4px!important;padding:8px 12px!important;font-size:11px!important}
+.pdp-related{padding:16px!important}
+.pdp-related-rail{gap:9px!important}
+.pdp-related-card{flex-basis:136px!important;padding:6px!important;border-radius:5px!important}
+.pdp-related-card>div{height:132px!important;border-radius:3px!important}
+.pdp-buybar{padding:8px 12px calc(8px + env(safe-area-inset-bottom))!important;gap:0!important}
+.pdp-buybar #pdp-buy{min-height:48px!important;width:100%!important;border-radius:4px!important;background:#ff9f00!important;color:#fff!important;font-size:15px!important;box-shadow:none!important}
+@media(min-width:760px){
+ .product-detail-page{max-width:760px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important}
+ .pdp-gallery-image{height:450px!important}
+}

@@ -45,7 +45,7 @@ function render(){
  </div>
  <main class="fk-home"><div class="fk-white-panel">
   <div class="panel-handle"></div>
-  <section class="fk-carousel ${customPromo?"has-custom-banner":""}" aria-label="Featured offers">${customPromo?'<img class="custom-promo-banner" src="'+customPromo+'" alt="Promotional banner '+(slide+1)+'">':'<div class="carousel-copy"><span>TOP PICKS FOR YOU</span><h2>'+p.title+'</h2><b>'+p.deal+'</b><small>'+p.sub+'</small><label>EXPLORE THE COLLECTION <i>›</i></label></div><div class="carousel-product"><img src="'+esc(featured[0]?.image||"")+'" alt="'+esc(featured[0]?.name||"Featured product")+'"><span class="carousel-orbit">'+p.emoji+'</span></div>'}</section>
+  <section class="fk-carousel" aria-label="Featured offers"><div class="fk-promo-track">${[0,1,2].map(i=>'<div class="fk-promo-slide">'+promoSlideMarkup(i,featured[0])+'</div>').join("")}</div></section>
   <div class="fk-dots"><button data-slide="0" class="${slide===0?'on':''}" aria-label="Offer 1"></button><button data-slide="1" class="${slide===1?'on':''}" aria-label="Offer 2"></button><button data-slide="2" class="${slide===2?'on':''}" aria-label="Offer 3"></button></div>
   <section class="fk-orange-shelf"><div class="shelf-title-line"><div><small>JUST FOR YOU</small><h2>Tanbir, still looking for these?</h2></div><span class="shelf-spark">✦</span></div><div class="fk-small-products">${featured.slice(0,6).map(p=>'<button class="fk-small-product" data-product="'+esc(p.id)+'"><div><img loading="lazy" src="'+esc(p.image)+'" alt="'+esc(p.name)+'"></div><b>'+esc(p.name)+'</b><strong>'+money(p.price)+'</strong></button>').join("")}</div></section>
   <section class="fk-orange-shelf fk-wishlist-shelf"><div class="shelf-title-line"><div><small>SAVE YOUR FAVOURITES</small><h2>Add to your wishlist</h2></div><span class="shelf-spark">♡</span></div><div class="fk-wish-grid">${products.slice(0,4).map(p=>'<button class="fk-wish-card" data-product="'+esc(p.id)+'"><div><img loading="lazy" src="'+esc(p.image)+'" alt="'+esc(p.name)+'"></div><span>'+(p.category==="Electronics"?"TOP SELLERS":"GRAB OR GONE")+'</span><b>'+(p.old?"Under "+money(p.old):"Explore deals")+'</b></button>').join("")}</div></section>
@@ -74,9 +74,12 @@ function bind(){
  if(timer)clearInterval(timer);timer=setInterval(()=>setSlide((slide+1)%3),5500);
   const promoCarousel=document.querySelector(".fk-carousel");
   if(promoCarousel){
-   let swipeStartX=0,swipeStartY=0;
-   promoCarousel.addEventListener("touchstart",e=>{const t=e.touches[0];swipeStartX=t.clientX;swipeStartY=t.clientY;},{passive:true});
-   promoCarousel.addEventListener("touchend",e=>{const t=e.changedTouches[0],dx=t.clientX-swipeStartX,dy=t.clientY-swipeStartY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.25)setSlide((slide+(dx<0?1:2))%3);},{passive:true});
+   const track=promoCarousel.querySelector(".fk-promo-track");
+   let startX=0,startY=0,dragging=false;
+   const down=e=>{if(e.pointerType==="mouse"&&e.button!==0)return;dragging=true;startX=e.clientX;startY=e.clientY;track.style.transition="none";promoCarousel.classList.add("is-dragging");promoCarousel.setPointerCapture(e.pointerId);};
+   const move=e=>{if(!dragging)return;const dx=e.clientX-startX,dy=e.clientY-startY;if(Math.abs(dy)>Math.abs(dx)*1.2){dragging=false;track.style.transition="";promoCarousel.classList.remove("is-dragging");return;}track.style.transform="translate3d(calc(-"+(slide*100/3)+"% + "+dx+"px),0,0)";};
+   const up=e=>{if(!dragging)return;dragging=false;const dx=e.clientX-startX;promoCarousel.classList.remove("is-dragging");track.style.transition="";if(Math.abs(dx)>Math.max(42,promoCarousel.clientWidth*.14))setSlide((slide+(dx<0?1:2))%3);else setSlide(slide);};
+   promoCarousel.addEventListener("pointerdown",down);promoCarousel.addEventListener("pointermove",move);promoCarousel.addEventListener("pointerup",up);promoCarousel.addEventListener("pointercancel",up);
   }
  document.getElementById("set-location")?.addEventListener("click",()=>toast("Delivery location selection will be available with customer accounts."));
  document.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.category;render();window.scrollTo({top:0,behavior:"smooth"});}));
@@ -87,14 +90,18 @@ function bind(){
  document.getElementById("clear-search")?.addEventListener("click",()=>{query="";render();});
  document.querySelectorAll("[data-slide]").forEach(b=>b.addEventListener("click",()=>setSlide(Number(b.dataset.slide))));
 }
+function promoSlideMarkup(index, fallbackProduct){
+ const promos=[["Party speakers","Up to 60% off","SONY, LG & more","Electronics","🔊"],["Smart watches","Deals you’ll love","Explore top brands","Electronics","⌚"],["Everyday style","Min. 50% off","Fresh fashion picks","Fashion","👟"]];
+ const p=promos[index],custom=localStorage.getItem("fk-promo-banner-"+index)||"";
+ if(custom)return '<img class="custom-promo-banner" draggable="false" src="'+esc(custom)+'" alt="Promotional banner '+(index+1)+'">';
+ const featuredImage=products.find(x=>x.category===p[3]&&x.image)||fallbackProduct||products.find(x=>x.image);
+ return '<div class="carousel-copy"><span>TOP PICKS FOR YOU</span><h2>'+p[0]+'</h2><b>'+p[1]+'</b><small>'+p[2]+'</small><label>EXPLORE THE COLLECTION <i>›</i></label></div><div class="carousel-product"><img draggable="false" src="'+esc(featuredImage?.image||"")+'" alt="'+esc(featuredImage?.name||"Featured product")+'"><span class="carousel-orbit">'+p[4]+'</span></div>';
+}
 function setSlide(next){
- slide=Math.max(0,Math.min(2,next));
- const hero=document.querySelector(".hero-wrap");
- if(hero){hero.dataset.slide=String(slide);const labels=["THE BIG SAVING DAYS","FRESH FINDS","EVERYDAY DISCOVERIES"];const headlines=["Make every day<br><em>a little brighter.</em>","Find your next<br><em>favourite thing.</em>","Little joys,<br><em>big discoveries.</em>"];hero.querySelector(".eyebrow").textContent=labels[slide];hero.querySelector("h1").innerHTML=headlines[slide];}
- const promos=[["Party speakers","Up to 60% off","SONY, LG & more","Electronics"],["Smart watches","Deals you’ll love","Explore top brands","Electronics"],["Everyday style","Min. 50% off","Fresh fashion picks","Fashion"]];
- const p=promos[slide],box=document.querySelector(".fk-carousel"),custom=localStorage.getItem("fk-promo-banner-"+slide)||"";
- if(box){box.classList.remove("promo-slide-animate");box.classList.toggle("has-custom-banner",!!custom);if(custom){box.innerHTML='<img class="custom-promo-banner" src="'+custom+'" alt="Promotional banner '+(slide+1)+'">';}else{const featuredImage=products.find(x=>x.category===p[3]&&x.image)||products.find(x=>x.image);box.innerHTML='<div class="carousel-copy"><span>TOP PICKS FOR YOU</span><h2>'+p[0]+'</h2><b>'+p[1]+'</b><small>'+p[2]+'</small><label>EXPLORE THE COLLECTION <i>›</i></label></div><div class="carousel-product"><img src="'+(featuredImage?.image||"")+'" alt="'+(featuredImage?.name||"Featured product")+'"><span class="carousel-orbit">'+(slide===0?"🔊":slide===1?"⌚":"👟")+'</span></div>';}}
- if(box){void box.offsetWidth;box.classList.add("promo-slide-animate");}document.querySelectorAll("[data-slide]").forEach((b,i)=>b.classList.toggle("on",i===slide));
+ slide=(next+3)%3;
+ const track=document.querySelector(".fk-promo-track");
+ if(track){track.style.transition="transform .48s cubic-bezier(.22,.75,.25,1)";track.style.transform="translate3d(-"+(slide*100/3)+"%,0,0)";}
+ document.querySelectorAll("[data-slide]").forEach((b,i)=>b.classList.toggle("on",i===slide));
 }
 function closeModal(){document.getElementById("modal-root").innerHTML="";}
 function showProduct(id){

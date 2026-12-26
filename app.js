@@ -62,7 +62,7 @@ function render(){
    </div></div>
    <div class="fk-footer-trust"><span>✓ Easy product discovery</span><span>↻ Return information at checkout</span><span>⌕ Customer help</span></div>
    <div class="fk-footer-bottom"><span>© 2026 Flipkart. All rights reserved.</span><span>Made for a better shopping experience</span></div>
-   <small class="fk-footer-note">Store catalogue preview. Online payment and order processing are not activated yet.</small>
+   
   </footer>
  </div></main>
  <nav class="bottom-nav fk-bottom" aria-label="Main navigation"><button class="active" data-xp-nav="home">${svg("home")}<small>Home</small></button><button data-xp-nav="play">${svg("play")}<small>Play</small></button><button data-xp-nav="categories">${svg("grid")}<small>Categories</small></button><button data-xp-nav="account">${svg("user")}<small>Account</small></button><button data-xp-nav="cart">${svg("bag")}<small>Cart</small></button></nav>

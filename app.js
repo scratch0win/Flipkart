@@ -127,17 +127,20 @@ function showWishlist(){const items=products.filter(p=>wish.includes(p.id));docu
 function showAccount(){const root=document.getElementById("modal-root");root.innerHTML='<div class="modal-backdrop" data-backdrop><section class="modal list-modal fk-account-modal"><button class="modal-close" data-close aria-label="Close">×</button><div class="fk-account-heading"><span class="fk-account-avatar">♙</span><div><h2>Your Account</h2><p>Manage your shopping activity</p></div></div><button class="fk-account-action" data-account-action="orders"><span>▤</span><b>My Orders</b><i>›</i></button><button class="fk-account-action" data-account-action="wishlist"><span>♡</span><b>My Wishlist</b><i>›</i></button><button class="fk-account-action" data-account-action="help"><span>?</span><b>Help & Support</b><i>›</i></button><div class="fk-account-note">Account sign-in and order history will be available after customer authentication is enabled.</div></section></div>';root.querySelector("[data-backdrop]").addEventListener("click",e=>{if(e.target===e.currentTarget)closeModal();});root.querySelector("[data-close]").onclick=closeModal;root.querySelectorAll("[data-account-action]").forEach(b=>b.onclick=()=>{const action=b.dataset.accountAction;closeModal();if(action==="wishlist")showWishlist();else if(action==="orders")toast("Order history will appear here after customer sign-in is enabled.");else if(action==="help"){document.querySelector(".fk-footer-pro")?.scrollIntoView({behavior:"smooth",block:"start"});toast("Help & Support information is at the bottom of the home page.");}});}
 function showCartInfo(){document.getElementById("modal-root").innerHTML='<div class="modal-backdrop" data-backdrop><section class="modal list-modal"><button class="modal-close" data-close>×</button><h2>Shopping</h2><p>Use <b>Buy now</b> on a product to continue. The store is being prepared for secure direct checkout; no cart or payment will be accepted in this preview.</p></section></div>';document.querySelector("[data-backdrop]").addEventListener("click",e=>{if(e.target===e.currentTarget)closeModal();});document.querySelector("[data-close]").onclick=closeModal;}
 async function loadCatalog(){
- if(!api||!key)return;
  try{
-  const [pr,cr,br]=await Promise.all([
-   fetch(api+"/products?select=id,name,description,image_url,gallery_urls,price,compare_at_price,is_featured,source,category_id,color_variants,rating,review_count&is_active=eq.true&order=is_featured.desc,created_at.desc",{headers}),
-   fetch(api+"/categories?select=id,name,slug&is_active=eq.true&order=sort_order.asc",{headers}),
-   fetch("/api/storefront-config",{cache:"no-store"})
-  ]);
-  if(pr.ok&&cr.ok){const [p,c]=await Promise.all([pr.json(),cr.json()]);if(p.length){const map=Object.fromEntries(c.map(x=>[x.id,x.name]));products=p.map(x=>({id:x.id,name:x.name,category:map[x.category_id]||"For You",category_id:x.category_id,price:x.price,old:x.compare_at_price,rating:x.rating==null?"":String(x.rating),review_count:x.review_count||0,badge:x.is_featured?"Featured":"",image:x.image_url||"",gallery_urls:Array.isArray(x.gallery_urls)?x.gallery_urls:[],source:x.source||"own",description:x.description||"",color_variants:Array.isArray(x.color_variants)?x.color_variants:[]}));window.__fkProducts=products;}}
+  const br=await fetch("/api/storefront-config",{cache:"no-store"});
   if(br.ok){const config=await br.json();siteBanners=Object.fromEntries((config.banners||[]).map(x=>[x.slot,x]));storeSettings=config.settings||{};}
-  render();
- }catch(e){console.info("Catalogue preview active; Supabase catalogue is not available.",e);}
+ }catch(e){console.info("Storefront banners could not be loaded.",e);}
+ if(api&&key){
+  try{
+   const [pr,cr]=await Promise.all([
+    fetch(api+"/products?select=id,name,description,image_url,gallery_urls,price,compare_at_price,is_featured,source,category_id,color_variants,rating,review_count&is_active=eq.true&order=is_featured.desc,created_at.desc",{headers}),
+    fetch(api+"/categories?select=id,name,slug&is_active=eq.true&order=sort_order.asc",{headers})
+   ]);
+   if(pr.ok&&cr.ok){const [p,c]=await Promise.all([pr.json(),cr.json()]);if(p.length){const map=Object.fromEntries(c.map(x=>[x.id,x.name]));products=p.map(x=>({id:x.id,name:x.name,category:map[x.category_id]||"For You",category_id:x.category_id,price:x.price,old:x.compare_at_price,rating:x.rating==null?"":String(x.rating),review_count:x.review_count||0,badge:x.is_featured?"Featured":"",image:x.image_url||"",gallery_urls:Array.isArray(x.gallery_urls)?x.gallery_urls:[],source:x.source||"own",description:x.description||"",color_variants:Array.isArray(x.color_variants)?x.color_variants:[]}));window.__fkProducts=products;}}
+  }catch(e){console.info("Catalogue preview active; Supabase catalogue is not available.",e);}
+ }
+ render();
 }
 
 function renderAdminLogin(){

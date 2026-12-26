@@ -65,7 +65,7 @@ function render(){
    <small class="fk-footer-note">Store catalogue preview. Online payment and order processing are not activated yet.</small>
   </footer>
  </div></main>
- <nav class="bottom-nav fk-bottom" aria-label="Main navigation"><button class="active" data-nav="home"><span>⌂</span><small>Home</small></button><button data-nav="play"><span>▷</span><small>Play</small></button><button data-nav="categories">${svg("grid")}<small>Categories</small></button><button data-nav="account">${svg("user")}<small>Account</small></button><button data-nav="cart">${svg("bag")}<small>Cart</small></button></nav>
+ <nav class="bottom-nav fk-bottom" aria-label="Main navigation"><button class="active" data-xp-nav="home"><span>⌂</span><small>Home</small></button><button data-xp-nav="play"><span>▷</span><small>Play</small></button><button data-xp-nav="categories">${svg("grid")}<small>Categories</small></button><button data-xp-nav="account">${svg("user")}<small>Account</small></button><button data-xp-nav="cart">${svg("bag")}<small>Cart</small></button></nav>
  <button class="fk-ai" aria-label="Assistant">✣</button><div id="toast" class="toast" role="status"></div><div id="modal-root"></div>`;
  bind();
 }

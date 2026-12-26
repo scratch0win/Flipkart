@@ -50,7 +50,7 @@
   </section>
   <div class="xp-checkout-assurance"><span>✓ Secure checkout</span><span>✓ Clear price details</span><span>✓ Customer support</span></div>
  </div>`,"cart");}
- function payment(){const p=state.product;const methods=[{id:"PhonePe",logo:"https://cdn.simpleicons.org/phonepe/5F259F",cls:"phonepe",sub:"Pay using PhonePe UPI"},{id:"Google Pay",logo:"https://cdn.simpleicons.org/googlepay/4285F4",cls:"gpay",sub:"Fast and secure Google Pay"},{id:"Paytm",logo:"https://cdn.simpleicons.org/paytm/00BAF2",cls:"paytm",sub:"Pay with Paytm UPI"},{id:"Other UPI",logo:"",cls:"other",sub:"Use any other UPI app"}];$("#app").innerHTML=shell("Payment",`<div class="xp-payment-page">
+ async function payment(){const p=state.product;if(!p)return;let settings={};try{const r=await fetch("/api/storefront-config",{cache:"no-store"});if(r.ok){const d=await r.json();settings=d.settings||{};}}catch(e){console.warn("Could not load UPI settings",e);}const methods=[{id:"PhonePe",logo:"https://cdn.simpleicons.org/phonepe/5F259F",cls:"phonepe",sub:"Pay using PhonePe UPI"},{id:"Google Pay",logo:"https://cdn.simpleicons.org/googlepay/4285F4",cls:"gpay",sub:"Fast and secure Google Pay"},{id:"Paytm",logo:"https://cdn.simpleicons.org/paytm/00BAF2",cls:"paytm",sub:"Pay with Paytm UPI"},{id:"Other UPI",logo:"",cls:"other",sub:"Use any other UPI app"}];if(!state.payment)state.payment="PhonePe";const upiId=String(settings.upi_id||"").trim();const upiName=String(settings.upi_name||"Flipkart Store").trim();const qr=String(settings.upi_qr_url||"");$("#app").innerHTML=shell("Payment",`<div class="xp-payment-page">
  <div class="xp-payment-progress"><span class="complete">✓ Address</span><i></i><span class="complete">✓ Review</span><i></i><span class="current">3 Payment</span></div>
  <div class="xp-payment-intro"><h2>Choose a payment method</h2><p>Select your preferred UPI app to continue.</p></div>
  <section class="xp-payment-card">
@@ -58,9 +58,10 @@
   <div class="xp-pay-options xp-pay-list">${methods.map(m=>`<button type="button" data-xp-pay="${m.id}" class="xp-pay-option ${state.payment===m.id?"selected":""}" aria-pressed="${state.payment===m.id}"><span class="xp-pay-logo ${m.cls}">${m.logo?`<img src="${m.logo}" alt="${m.id} logo" loading="lazy">`:`<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#eef4ff"/><path d="M15 24h18M24 15l9 9-9 9" fill="none" stroke="#2463c7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`}</span><span class="xp-pay-label"><b>${m.id}</b><small>${m.sub}</small></span><span class="xp-pay-radio">${state.payment===m.id?"✓":""}</span></button>`).join("")}</div>
  </section>
  <section class="xp-payment-total"><div><span>Payable amount</span><strong>${money(p.price)}</strong></div><small>Final amount for this order</small></section>
- <div class="xp-payment-security"><span>♧</span><div><b>Safe and secure payment</b><small>Your payment option is selected on this preview screen.</small></div></div>
- <button class="xp-continue xp-payment-continue" type="button" disabled>Continue to payment</button>
- <p class="xp-payment-preview">Online payment is not activated on this preview yet.</p>
+ <section class="xp-upi-destination"><div><b>Paying to</b><strong>${esc(upiName)}</strong><span>${esc(upiId||"UPI ID not set by store admin")}</span></div>${qr?`<img src="${esc(qr)}" alt="Store UPI QR code">`:""}</section>
+ <div class="xp-payment-security"><span>♧</span><div><b>UPI payment</b><small>Continue opens your selected UPI app with the store UPI ID and order amount filled in.</small></div></div>
+ <button class="xp-continue xp-payment-continue" type="button" data-xp-continue-pay ${upiId?"":"disabled"}>Continue to payment <span>→</span></button>
+ <p class="xp-payment-preview">After paying, keep the UPI app's payment confirmation. This store cannot automatically verify a transfer.</p>
  </div>`,"cart");}
 
  document.addEventListener("click",e=>{
@@ -72,6 +73,7 @@
   if(e.target.closest("[data-xp-buy]")){checkout();return}
   const back=e.target.closest("[data-xp-back]");if(back){if(state.page==="checkout"){showProduct(state.product.id)}else home();return}
   const pay=e.target.closest("[data-xp-pay]");if(pay){state.payment=pay.dataset.xpPay;payment();return}
+  if(e.target.closest("[data-xp-continue-pay]")){const button=e.target.closest("[data-xp-continue-pay]");const amount=Number(state.product?.price||0);const destination=document.querySelector(".xp-upi-destination span");const upiId=destination?.textContent?.trim()||"";if(!upiId||upiId==="UPI ID not set by store admin"){button.disabled=true;return;}const name=document.querySelector(".xp-upi-destination strong")?.textContent?.trim()||"Store";const note=("Flipkart order "+(state.product?.name||"")).slice(0,70);const params=new URLSearchParams({pa:upiId,pn:name,am:amount.toFixed(2),cu:"INR",tn:note});window.location.href="upi://pay?"+params.toString();return}
   const cat=e.target.closest("[data-xp-cat]");if(cat){state.category=cat.dataset.xpCat;$$("[data-xp-cat]").forEach(x=>x.classList.toggle("active",x===cat));return}
   if(e.target.closest("[data-xp-search]")){home();return}
  },true);

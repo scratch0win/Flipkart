@@ -724,3 +724,17 @@
 .fk-footer-bottom{display:flex;flex-direction:column;gap:7px;padding-top:15px;color:#c2ccd9;font-size:10px}
 .fk-footer-note{display:block;margin-top:12px;color:#8f9caf;font-size:9px;line-height:1.5}
 @media(min-width:700px){.fk-footer-pro{margin-left:0!important;margin-right:0!important;padding:32px!important}.fk-footer-top{grid-template-columns:minmax(220px,.8fr) 1.5fr;gap:38px}.fk-footer-columns a{font-size:11px}.fk-footer-bottom{flex-direction:row;justify-content:space-between}}
+
+
+/* Working account menu on homepage */
+.fk-account-modal{padding:22px!important}
+.fk-account-heading{display:flex;align-items:center;gap:13px;margin:5px 0 22px}
+.fk-account-avatar{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:#eaf2ff;color:#1765cf;font-size:25px}
+.fk-account-heading h2{margin:0 0 4px;font-size:19px}
+.fk-account-heading p{margin:0;color:#687385;font-size:12px}
+.fk-account-action{width:100%;display:flex;align-items:center;gap:13px;padding:15px 3px;border:0;border-top:1px solid #edf0f4;background:#fff;text-align:left;color:#202b3c}
+.fk-account-action span{width:28px;color:#1765cf;font-size:20px;text-align:center}
+.fk-account-action b{flex:1;font-size:13px;font-weight:650}
+.fk-account-action i{font-size:21px;color:#8792a2;font-style:normal}
+.fk-account-note{margin-top:14px;padding:12px;border-radius:9px;background:#f5f7fa;color:#697586;font-size:11px;line-height:1.55}
+.fk-cats{scroll-margin-top:12px}

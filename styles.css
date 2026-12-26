@@ -480,3 +480,47 @@
   .xp-detail .xp-rail .xp-card b{font-size:11px!important}
   .xp-detail .xp-rail .xp-card strong{font-size:13px!important}
 }
+
+
+/* Refine product-page search, cart, wishlist and verified-rating controls */
+.xp-detail .xp-head{
+  height:58px!important;min-height:58px!important;
+  display:flex!important;align-items:center!important;gap:10px!important;
+  padding:7px 14px!important;background:#e4f5ff!important;
+}
+.xp-detail .xp-head>button:first-child{
+  flex:0 0 30px!important;width:30px!important;height:42px!important;
+  font-size:27px!important;line-height:1!important;
+}
+.xp-detail .xp-head input{
+  flex:1 1 auto!important;min-width:0!important;width:100%!important;
+  height:44px!important;padding:0 15px!important;
+  border:1px solid #75aeb9!important;border-radius:24px!important;
+  background:#fff!important;font-size:15px!important;outline:none!important;
+}
+.xp-detail .xp-head input::placeholder{color:#777!important;opacity:1}
+.xp-detail .xp-head>button[data-xp-nav="cart"]{
+  flex:0 0 42px!important;width:42px!important;height:42px!important;
+  display:grid!important;place-items:center!important;
+  border-radius:50%!important;background:transparent!important;
+  font-size:25px!important;line-height:1!important;
+}
+.xp-detail .xp-hero-photo .xp-heart{
+  width:48px!important;height:48px!important;right:16px!important;top:16px!important;
+  display:grid!important;place-items:center!important;
+  border:1px solid #f3d9e0!important;border-radius:50%!important;
+  background:#fff!important;color:#e53965!important;
+  font-family:Arial,sans-serif!important;font-size:25px!important;
+  line-height:1!important;box-shadow:0 2px 9px #00000018!important;
+  transition:transform .15s ease,background .15s ease,color .15s ease!important;
+}
+.xp-detail .xp-hero-photo .xp-heart.is-liked{
+  color:#fff!important;background:#e53965!important;border-color:#e53965!important;
+  transform:scale(1.06)!important;
+}
+.xp-detail .xp-hero-photo>span{
+  left:16px!important;bottom:16px!important;
+  padding:8px 11px!important;border-radius:12px!important;
+  font-size:14px!important;line-height:1.2!important;
+  box-shadow:0 2px 8px #00000012!important;
+}

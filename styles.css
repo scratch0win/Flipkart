@@ -566,19 +566,8 @@
 .xp-detail .xp-buybar{z-index:35!important;}
 
 
-/* Keep Buy now after product details so it never covers content or stays pinned over Similar Products */
-.xp-detail{padding-bottom:24px!important}
-.xp-detail .xp-buybar{
-  position:static!important;left:auto!important;right:auto!important;bottom:auto!important;
-  width:100%!important;height:auto!important;min-height:0!important;
-  padding:12px 16px calc(12px + env(safe-area-inset-bottom))!important;
-  margin:18px 0 0!important;box-sizing:border-box!important;
-  background:#fff!important;border-top:1px solid #e5e5e5!important;
-  z-index:auto!important;
-}
-.xp-detail .xp-buybar button{
-  display:block!important;width:100%!important;height:56px!important;min-height:56px!important;
-  padding:0 12px!important;margin:0!important;box-sizing:border-box!important;
-  border:0!important;border-radius:12px!important;background:#ffe500!important;
-  color:#111!important;font-size:16px!important;line-height:1!important;font-weight:700!important;
-}
+/* Fixed mobile Buy now bar: screen anchored, with content clearance */
+.xp-detail{left:0!important;right:0!important;margin-left:auto!important;margin-right:auto!important;transform:none!important;padding-bottom:112px!important}
+.xp-detail .xp-buybar{position:fixed!important;left:50%!important;right:auto!important;bottom:0!important;transform:translateX(-50%)!important;width:100%!important;max-width:520px!important;height:auto!important;min-height:0!important;margin:0!important;padding:10px 16px calc(10px + env(safe-area-inset-bottom))!important;box-sizing:border-box!important;background:#fff!important;border-top:1px solid #e5e5e5!important;z-index:100!important;box-shadow:0 -3px 12px #00000012!important}
+.xp-detail .xp-buybar button{display:block!important;width:100%!important;height:54px!important;min-height:54px!important;padding:0 12px!important;margin:0!important;box-sizing:border-box!important;border:0!important;border-radius:12px!important;background:#ffe500!important;color:#111!important;font-size:16px!important;line-height:1!important;font-weight:700!important}
+@media(min-width:700px){.xp-detail .xp-buybar{position:static!important;left:auto!important;transform:none!important;margin:18px 0 0!important}.xp-detail{padding-bottom:24px!important}}

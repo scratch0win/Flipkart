@@ -397,3 +397,17 @@
 .pdp2-buybar{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e5e7eb}
 .pdp2-buybar button{width:100%;height:48px;border-radius:4px;background:#ff9f00;color:#fff;font-size:15px;font-weight:800}
 @media(min-width:761px){.pdp2-page{max-width:900px;left:50%;right:auto;transform:translateX(-50%);box-shadow:0 0 0 100vmax #0007}.pdp2-image{height:470px}.pdp2-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.pdp2-card-photo{height:210px}}
+
+/* Product detail typography: slightly smaller, closer to compact marketplace layout */
+.pdp2-page .pdp2-summary h1{font-size:15px!important;line-height:1.35!important}
+.pdp2-page .pdp2-price strong{font-size:23px!important}
+.pdp2-page .pdp2-price del{font-size:12px!important}
+.pdp2-page .pdp2-section h2{font-size:15px!important;line-height:1.35!important}
+.pdp2-page .pdp2-section article b,.pdp2-page .pdp2-delivery-line b{font-size:11px!important}
+.pdp2-page .pdp2-section article p,.pdp2-page .pdp2-delivery-line p,.pdp2-page .pdp2-description{font-size:10px!important;line-height:1.5!important}
+.pdp2-page .pdp2-spec{font-size:10px!important}
+.pdp2-page .pdp2-assurance span{font-size:9px!important}
+.pdp2-page .pdp2-card>b{font-size:10px!important;line-height:1.35!important}
+.pdp2-page .pdp2-card-rating{font-size:9px!important}
+.pdp2-page .pdp2-card>strong{font-size:13px!important}
+.pdp2-page .pdp2-buybar button{font-size:14px!important}

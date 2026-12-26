@@ -54,7 +54,16 @@ function render(){
   <section class="fk-deal-row"><div class="deal-heading"><div><small>FRESH FINDS</small><h2>Upcoming trendy deals</h2></div><span>›</span></div><div class="fk-small-products">${products.slice().reverse().slice(0,6).map(p=>'<button class="fk-small-product" data-product="'+esc(p.id)+'"><div><img loading="lazy" src="'+esc(p.image)+'" alt="'+esc(p.name)+'"></div><b>'+esc(p.name)+'</b><strong>'+money(p.price)+'</strong></button>').join("")}</div></section>
   <section class="fk-live-promo"><div><small>LOWEST PRICES · ONLY ON LIVE</small><h2>Watch. Discover. Shop.</h2><p>Discover special picks and fresh deals.</p></div><span>▶</span></section>
   <section class="fk-deal-row suggested"><div class="deal-heading"><div><small>HANDPICKED FOR YOU</small><h2>More products for you</h2></div><span>›</span></div><div class="fk-product-grid">${products.map(productCard).join("")}</div></section>
-  <footer class="fk-footer"><b>Flipkart</b><p>Explore products across fashion, electronics, beauty and home.</p><small>Catalogue preview · Secure checkout is not enabled</small></footer>
+  <footer class="fk-footer fk-footer-pro">
+   <div class="fk-footer-top"><div class="fk-footer-brand"><b>Flipkart</b><p>Your everyday shopping destination for fashion, electronics, home and more.</p><span>Discover more. Shop with ease.</span></div><div class="fk-footer-columns">
+    <section><h3>ABOUT</h3><a href="#about" data-footer-info="About Flipkart">About Flipkart</a><a href="#contact" data-footer-info="Contact Us">Contact Us</a><a href="#careers" data-footer-info="Careers">Careers</a></section>
+    <section><h3>HELP</h3><a href="#help" data-footer-info="Help Centre">Help Centre</a><a href="#shipping" data-footer-info="Shipping Information">Shipping Information</a><a href="#returns" data-footer-info="Returns & Refunds">Returns & Refunds</a></section>
+    <section><h3>POLICIES</h3><a href="#privacy" data-footer-info="Privacy Policy">Privacy Policy</a><a href="#terms" data-footer-info="Terms & Conditions">Terms & Conditions</a><a href="#payments" data-footer-info="Payment Information">Payment Information</a></section>
+   </div></div>
+   <div class="fk-footer-trust"><span>✓ Easy product discovery</span><span>↻ Return information at checkout</span><span>⌕ Customer help</span></div>
+   <div class="fk-footer-bottom"><span>© 2026 Flipkart. All rights reserved.</span><span>Made for a better shopping experience</span></div>
+   <small class="fk-footer-note">Store catalogue preview. Online payment and order processing are not activated yet.</small>
+  </footer>
  </div></main>
  <nav class="bottom-nav fk-bottom" aria-label="Main navigation"><button class="active" data-nav="home"><span>⌂</span><small>Home</small></button><button data-nav="play"><span>▷</span><small>Play</small></button><button data-nav="categories">${svg("grid")}<small>Categories</small></button><button data-nav="account">${svg("user")}<small>Account</small></button><button data-nav="cart">${svg("bag")}<small>Cart</small></button></nav>
  <button class="fk-ai" aria-label="Assistant">✣</button><div id="toast" class="toast" role="status"></div><div id="modal-root"></div>`;

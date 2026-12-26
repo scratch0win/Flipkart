@@ -18,7 +18,38 @@
  // Lift the fixed Buy now bar above the Android keyboard while an input is focused.
  function syncBuyBarToKeyboard(){const vv=window.visualViewport;const bar=document.querySelector(".xp-detail .xp-buybar");if(!vv||!bar)return;const keyboard=Math.max(0,window.innerHeight-vv.height-vv.offsetTop);bar.style.bottom=keyboard+"px";}
  if(window.visualViewport){window.visualViewport.addEventListener("resize",syncBuyBarToKeyboard);window.visualViewport.addEventListener("scroll",syncBuyBarToKeyboard);window.addEventListener("resize",syncBuyBarToKeyboard);}
- function checkout(){const p=state.product;if(!p)return;state.page="checkout";$("#app").innerHTML=shell("Confirm details",`<div class="xp-steps">① Address　 ━　② Confirm details　 ━　③ Payment</div><h2>Delivering to</h2><form id="xp-address" class="xp-form"><input name="name" placeholder="Full name" required value="${esc(state.address.name)}"><input name="phone" placeholder="Mobile number" required pattern="[0-9]{10}" value="${esc(state.address.phone)}"><textarea name="line" placeholder="House no., street, area" required>${esc(state.address.line)}</textarea><input name="city" placeholder="City, State" required value="${esc(state.address.city)}"><input name="pin" placeholder="PIN code" required pattern="[0-9]{6}" value="${esc(state.address.pin)}"><button type="submit">Continue</button></form><div class="xp-order-line"><img src="${esc(p.image||"")}" alt=""><div><b>${esc(p.name)}</b><p>Variant: ${esc(state.variant||"Standard")}</p><strong>${money(p.price)}</strong></div></div><div class="xp-total">Order total <b>${money(p.price)}</b></div><p class="xp-note">Demo checkout only. No order or payment is submitted from this preview.</p>`,"cart");}
+ function checkout(){const p=state.product;if(!p)return;state.page="checkout";const rating=Number(p.rating||4.2);const description=p.description||"Product details and specifications will be shown here.";$( "#app" ).innerHTML=shell("Confirm details",`<div class="xp-checkout">
+  <div class="xp-checkout-progress" aria-label="Checkout progress">
+   <div class="xp-progress-step done"><span>✓</span><small>Delivery</small></div><i class="done"></i>
+   <div class="xp-progress-step active"><span>2</span><small>Review</small></div><i></i>
+   <div class="xp-progress-step"><span>3</span><small>Payment</small></div><i></i>
+   <div class="xp-progress-step"><span>4</span><small>Done</small></div>
+  </div>
+  <section class="xp-checkout-card xp-delivery-card">
+   <div class="xp-checkout-section-title"><span class="xp-section-icon">⌖</span><div><h2>Delivery address</h2><p>Where should we deliver your order?</p></div></div>
+   <form id="xp-address" class="xp-form">
+    <label>Full name<input name="name" autocomplete="name" placeholder="Enter your full name" required value="${esc(state.address.name)}"></label>
+    <label>Mobile number<input name="phone" autocomplete="tel" inputmode="numeric" placeholder="10-digit mobile number" required pattern="[0-9]{10}" value="${esc(state.address.phone)}"></label>
+    <label>Address<textarea name="line" autocomplete="street-address" placeholder="House no., street, area" required>${esc(state.address.line)}</textarea></label>
+    <div class="xp-form-two"><label>City / State<input name="city" autocomplete="address-level2" placeholder="City, State" required value="${esc(state.address.city)}"></label><label>PIN code<input name="pin" autocomplete="postal-code" inputmode="numeric" placeholder="6-digit PIN" required pattern="[0-9]{6}" value="${esc(state.address.pin)}"></label></div>
+    <button type="submit">Continue to payment <span>→</span></button>
+   </form>
+  </section>
+  <section class="xp-checkout-card xp-summary-card">
+   <div class="xp-checkout-section-title"><span class="xp-section-icon">▣</span><div><h2>Order summary</h2><p>Review your selected product</p></div></div>
+   <div class="xp-order-line">
+    <div class="xp-order-image"><img src="${esc(p.image||"")}" alt="${esc(p.name)}"></div>
+    <div class="xp-order-copy"><span class="xp-order-tag">YOUR ITEM</span><b>${esc(p.name)}</b>
+     <div class="xp-order-rating"><strong>★ ${esc(p.rating||"4.2")}</strong><span>Customer rating</span></div>
+     <p>Option: ${esc(state.variant||"Standard")}</p>
+     <strong class="xp-order-price">${money(p.price)}</strong>
+    </div>
+   </div>
+   <div class="xp-product-description"><h3>Product details</h3><p>${esc(description)}</p><div><span>Category</span><b>${esc(p.category||"General")}</b></div><div><span>Brand</span><b>${esc(p.brand||"—")}</b></div></div>
+   <div class="xp-price-breakdown"><div><span>Price</span><b>${money(p.price)}</b></div><div><span>Delivery charges</span><b class="xp-free">FREE</b></div><div class="xp-grand-total"><span>Order total</span><strong>${money(p.price)}</strong></div></div>
+  </section>
+  <div class="xp-checkout-assurance"><span>✓ Secure checkout</span><span>✓ Clear price details</span><span>✓ Customer support</span></div>
+ </div>`,"cart");}
  function payment(){const p=state.product;$("#app").innerHTML=shell("Payment",`<div class="xp-steps">✓ Address　 ━　✓ Confirm details　 ━　③ Payment</div><h2>Choose payment method</h2><div class="xp-pay-options">${["PhonePe","Google Pay","Paytm","Other UPI"].map(x=>`<button data-xp-pay="${x}" class="${state.payment===x?"selected":""}">${x}　◯</button>`).join("")}</div><div class="xp-total">Payable amount <b>${money(p.price)}</b></div><p class="xp-note">Payment is not live yet. A verified merchant account and server-side payment confirmation must be connected before accepting orders.</p><button class="xp-continue" disabled>Place order (preview only)</button>`,"cart");}
  document.addEventListener("click",e=>{
   const product=e.target.closest("[data-xp-product],[data-product]");if(product){const id=product.dataset.xpProduct||product.dataset.product;if(id){e.preventDefault();e.stopImmediatePropagation();showProduct(id);return}}

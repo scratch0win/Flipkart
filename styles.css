@@ -555,3 +555,6 @@
 .xp-detail .xp-variants{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0 13px}
 .xp-detail .xp-variants button{min-width:52px;padding:8px 13px;border:1px solid #ccc;border-radius:10px;background:#fff;font-size:13px}
 .xp-detail .xp-variants button.selected{border:2px solid #111;font-weight:700}
+
+/* Smooth product image transition on colour change */
+.xp-detail .xp-hero-photo img{transition:opacity .28s ease-in-out;will-change:opacity}

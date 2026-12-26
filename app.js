@@ -72,6 +72,12 @@ function render(){
 function toast(msg){const t=document.getElementById("toast");if(!t)return;t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200);}
 function bind(){
  if(timer)clearInterval(timer);timer=setInterval(()=>setSlide((slide+1)%3),5500);
+  const promoCarousel=document.querySelector(".fk-carousel");
+  if(promoCarousel){
+   let swipeStartX=0,swipeStartY=0;
+   promoCarousel.addEventListener("touchstart",e=>{const t=e.touches[0];swipeStartX=t.clientX;swipeStartY=t.clientY;},{passive:true});
+   promoCarousel.addEventListener("touchend",e=>{const t=e.changedTouches[0],dx=t.clientX-swipeStartX,dy=t.clientY-swipeStartY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.25)setSlide((slide+(dx<0?1:2))%3);},{passive:true});
+  }
  document.getElementById("set-location")?.addEventListener("click",()=>toast("Delivery location selection will be available with customer accounts."));
  document.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.category;render();window.scrollTo({top:0,behavior:"smooth"});}));
  document.querySelectorAll("[data-wish]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const id=b.dataset.wish;wish=wish.includes(id)?wish.filter(x=>x!==id):[...wish,id];save();render();toast(wish.includes(id)?"Saved to wishlist":"Removed from wishlist");}));
@@ -87,8 +93,8 @@ function setSlide(next){
  if(hero){hero.dataset.slide=String(slide);const labels=["THE BIG SAVING DAYS","FRESH FINDS","EVERYDAY DISCOVERIES"];const headlines=["Make every day<br><em>a little brighter.</em>","Find your next<br><em>favourite thing.</em>","Little joys,<br><em>big discoveries.</em>"];hero.querySelector(".eyebrow").textContent=labels[slide];hero.querySelector("h1").innerHTML=headlines[slide];}
  const promos=[["Party speakers","Up to 60% off","SONY, LG & more","Electronics"],["Smart watches","Deals you’ll love","Explore top brands","Electronics"],["Everyday style","Min. 50% off","Fresh fashion picks","Fashion"]];
  const p=promos[slide],box=document.querySelector(".fk-carousel"),custom=localStorage.getItem("fk-promo-banner-"+slide)||"";
- if(box){box.classList.toggle("has-custom-banner",!!custom);if(custom){box.innerHTML='<img class="custom-promo-banner" src="'+custom+'" alt="Promotional banner '+(slide+1)+'">';}else{const featuredImage=products.find(x=>x.category===p[3]&&x.image)||products.find(x=>x.image);box.innerHTML='<div class="carousel-copy"><span>TOP PICKS FOR YOU</span><h2>'+p[0]+'</h2><b>'+p[1]+'</b><small>'+p[2]+'</small><label>EXPLORE THE COLLECTION <i>›</i></label></div><div class="carousel-product"><img src="'+(featuredImage?.image||"")+'" alt="'+(featuredImage?.name||"Featured product")+'"><span class="carousel-orbit">'+(slide===0?"🔊":slide===1?"⌚":"👟")+'</span></div>';}}
- document.querySelectorAll("[data-slide]").forEach((b,i)=>b.classList.toggle("on",i===slide));
+ if(box){box.classList.remove("promo-slide-animate");box.classList.toggle("has-custom-banner",!!custom);if(custom){box.innerHTML='<img class="custom-promo-banner" src="'+custom+'" alt="Promotional banner '+(slide+1)+'">';}else{const featuredImage=products.find(x=>x.category===p[3]&&x.image)||products.find(x=>x.image);box.innerHTML='<div class="carousel-copy"><span>TOP PICKS FOR YOU</span><h2>'+p[0]+'</h2><b>'+p[1]+'</b><small>'+p[2]+'</small><label>EXPLORE THE COLLECTION <i>›</i></label></div><div class="carousel-product"><img src="'+(featuredImage?.image||"")+'" alt="'+(featuredImage?.name||"Featured product")+'"><span class="carousel-orbit">'+(slide===0?"🔊":slide===1?"⌚":"👟")+'</span></div>';}}
+ if(box){void box.offsetWidth;box.classList.add("promo-slide-animate");}document.querySelectorAll("[data-slide]").forEach((b,i)=>b.classList.toggle("on",i===slide));
 }
 function closeModal(){document.getElementById("modal-root").innerHTML="";}
 function showProduct(id){

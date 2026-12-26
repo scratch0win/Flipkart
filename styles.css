@@ -744,3 +744,10 @@
 .fk-bottom button>svg{display:block;width:23px;height:23px;flex:0 0 23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .fk-bottom button{gap:3px}
 .fk-bottom button small{line-height:1.2}
+
+
+/* Smooth motion for the three homepage promotional slides only */
+.fk-carousel.promo-slide-animate>*{animation:fkPromoSlideIn .58s cubic-bezier(.22,.75,.25,1) both}
+@keyframes fkPromoSlideIn{from{opacity:.35;transform:translateX(24px)}to{opacity:1;transform:translateX(0)}}
+.fk-carousel .custom-promo-banner{touch-action:pan-y}
+@media(prefers-reduced-motion:reduce){.fk-carousel.promo-slide-animate>*{animation:none}}

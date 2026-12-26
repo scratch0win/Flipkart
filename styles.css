@@ -538,3 +538,20 @@
   .xp-detail .xp-rail .xp-card b{font-size:12px!important}
   .xp-detail .xp-rail .xp-card strong{font-size:14px!important}
 }
+
+
+/* Admin product colour-photo manager */
+.ap-colors-admin{display:block;grid-column:1/-1;margin:8px 0;padding:14px;border:1px solid #e2e2e2;border-radius:12px;background:#fafafa}
+.ap-colors-admin>b{display:block;font-size:15px;margin-bottom:4px}
+.ap-colors-admin>p{font-size:12px;color:#666;margin:0 0 10px}
+.ap-color-row{display:grid;grid-template-columns:minmax(110px,1fr) auto 48px auto;align-items:center;gap:8px;padding:9px;margin:8px 0;background:#fff;border:1px solid #e5e5e5;border-radius:10px}
+.ap-color-name{min-width:0;width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit}
+.ap-color-file-label{font-size:12px;padding:9px 10px;border:1px solid #ccc;border-radius:8px;white-space:nowrap;cursor:pointer}
+.ap-color-file{display:none}
+.ap-color-preview{width:44px;height:44px;object-fit:cover;border-radius:7px;background:#eee}
+.ap-color-remove{font-size:11px;padding:8px!important}
+@media(max-width:600px){.ap-color-row{grid-template-columns:1fr 48px;}.ap-color-file-label{grid-column:1;grid-row:2}.ap-color-preview{grid-column:2;grid-row:1}.ap-color-remove{grid-column:2;grid-row:2}}
+/* Keep product colour selection compact and responsive */
+.xp-detail .xp-variants{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0 13px}
+.xp-detail .xp-variants button{min-width:52px;padding:8px 13px;border:1px solid #ccc;border-radius:10px;background:#fff;font-size:13px}
+.xp-detail .xp-variants button.selected{border:2px solid #111;font-weight:700}

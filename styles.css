@@ -524,3 +524,17 @@
   font-size:14px!important;line-height:1.2!important;
   box-shadow:0 2px 8px #00000012!important;
 }
+
+
+/* Slightly enlarge the marked product-detail text and controls */
+@media(max-width:699px){
+  .xp-detail .xp-detail-info h1{font-size:17px!important;line-height:1.3!important}
+  .xp-detail .xp-detail-info .xp-rating{font-size:13px!important}
+  .xp-detail .xp-detail-info .xp-stock{font-size:12px!important;line-height:1.35!important}
+  .xp-detail .xp-detail-info h3{font-size:14px!important;line-height:1.3!important}
+  .xp-detail .xp-variants button{font-size:12px!important;padding:7px 12px!important;min-width:46px!important}
+  .xp-detail .xp-benefits span{font-size:11px!important;padding:6px 9px!important}
+  .xp-detail .xp-detail-info h2{font-size:18px!important;line-height:1.3!important}
+  .xp-detail .xp-rail .xp-card b{font-size:12px!important}
+  .xp-detail .xp-rail .xp-card strong{font-size:14px!important}
+}

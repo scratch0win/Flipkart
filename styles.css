@@ -848,3 +848,7 @@
 
 /* Standalone top banner image; optional campaign banner is independently hideable. */
 .fk-top-banner{width:100%;max-width:1180px;margin:0 auto;overflow:hidden;line-height:0;background:#f4f6f8}.fk-top-banner[hidden]{display:none}.fk-top-banner img{display:block;width:100%;height:auto;max-height:260px;object-fit:cover}.campaign-preview{display:grid;place-items:center;min-height:110px;padding:12px;text-align:center;color:#fff;font-weight:900;line-height:1.25;background:linear-gradient(115deg,#ff5b00,#ff8500 60%,#e94d00)}
+
+/* Search bar is visual-only by request: no tapping, typing or scan action. */
+.fk-search-row{pointer-events:none;cursor:default}.fk-search-row input{pointer-events:none;user-select:none;cursor:default}.fk-search-row .scan{pointer-events:none;cursor:default}
+#pdp2-search:disabled{opacity:.55;pointer-events:none;cursor:default}

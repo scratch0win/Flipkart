@@ -50,7 +50,19 @@
   </section>
   <div class="xp-checkout-assurance"><span>✓ Secure checkout</span><span>✓ Clear price details</span><span>✓ Customer support</span></div>
  </div>`,"cart");}
- function payment(){const p=state.product;$("#app").innerHTML=shell("Payment",`<div class="xp-steps">✓ Address　 ━　✓ Confirm details　 ━　③ Payment</div><h2>Choose payment method</h2><div class="xp-pay-options">${["PhonePe","Google Pay","Paytm","Other UPI"].map(x=>`<button data-xp-pay="${x}" class="${state.payment===x?"selected":""}">${x}　◯</button>`).join("")}</div><div class="xp-total">Payable amount <b>${money(p.price)}</b></div><p class="xp-note">Payment is not live yet. A verified merchant account and server-side payment confirmation must be connected before accepting orders.</p><button class="xp-continue" disabled>Place order (preview only)</button>`,"cart");}
+ function payment(){const p=state.product;const methods=[{id:"PhonePe",logo:"https://cdn.simpleicons.org/phonepe/5F259F",cls:"phonepe",sub:"Pay using PhonePe UPI"},{id:"Google Pay",logo:"https://cdn.simpleicons.org/googlepay/4285F4",cls:"gpay",sub:"Fast and secure Google Pay"},{id:"Paytm",logo:"https://cdn.simpleicons.org/paytm/00BAF2",cls:"paytm",sub:"Pay with Paytm UPI"},{id:"Other UPI",logo:"",cls:"other",sub:"Use any other UPI app"}];$("#app").innerHTML=shell("Payment",`<div class="xp-payment-page">
+ <div class="xp-payment-progress"><span class="complete">✓ Address</span><i></i><span class="complete">✓ Review</span><i></i><span class="current">3 Payment</span></div>
+ <div class="xp-payment-intro"><h2>Choose a payment method</h2><p>Select your preferred UPI app to continue.</p></div>
+ <section class="xp-payment-card">
+  <div class="xp-payment-card-head"><div><b>UPI payment options</b><small>Choose one option below</small></div><span class="xp-verified-mark">UPI</span></div>
+  <div class="xp-pay-options xp-pay-list">${methods.map(m=>`<button type="button" data-xp-pay="${m.id}" class="xp-pay-option ${state.payment===m.id?"selected":""}" aria-pressed="${state.payment===m.id}"><span class="xp-pay-logo ${m.cls}">${m.logo?`<img src="${m.logo}" alt="${m.id} logo" loading="lazy">`:`<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#eef4ff"/><path d="M15 24h18M24 15l9 9-9 9" fill="none" stroke="#2463c7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`}</span><span class="xp-pay-label"><b>${m.id}</b><small>${m.sub}</small></span><span class="xp-pay-radio">${state.payment===m.id?"✓":""}</span></button>`).join("")}</div>
+ </section>
+ <section class="xp-payment-total"><div><span>Payable amount</span><strong>${money(p.price)}</strong></div><small>Final amount for this order</small></section>
+ <div class="xp-payment-security"><span>♧</span><div><b>Safe and secure payment</b><small>Your payment option is selected on this preview screen.</small></div></div>
+ <button class="xp-continue xp-payment-continue" type="button" disabled>Continue to payment</button>
+ <p class="xp-payment-preview">Online payment is not activated on this preview yet.</p>
+ </div>`,"cart");}
+
  document.addEventListener("click",e=>{
   const product=e.target.closest("[data-xp-product],[data-product]");if(product){const id=product.dataset.xpProduct||product.dataset.product;if(id){e.preventDefault();e.stopImmediatePropagation();showProduct(id);return}}
   const nav=e.target.closest("[data-xp-nav]");if(nav){e.preventDefault();e.stopImmediatePropagation();({home,play:showPlay,categories:showCategory,account:showAccount,cart:showCart})[nav.dataset.xpNav]?.();return}

@@ -437,3 +437,10 @@
 .pdp2-page .pdp2-card>strong{font-size:12px!important}
 .pdp2-page .pdp2-card>del{font-size:9px!important}
 .pdp2-page .pdp2-buybar button{font-size:13px!important;height:46px}
+
+/* Compact product variant selector and service-benefit chips */
+.xp-detail .xp-detail-info h3{font-size:15px!important;line-height:1.3!important;margin:12px 0 8px!important}
+.xp-detail .xp-variants{gap:8px!important;margin:8px 0 16px!important}
+.xp-detail .xp-variants button{min-width:48px!important;padding:9px 12px!important;font-size:13px!important;border-radius:9px!important}
+.xp-detail .xp-benefits{gap:6px!important;padding:11px 0!important}
+.xp-detail .xp-benefits span{padding:7px 9px!important;font-size:12px!important;border-radius:20px!important}

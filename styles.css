@@ -457,3 +457,26 @@
 .xp-detail .xp-detail-info h2{font-size:21px!important;line-height:1.3!important;margin:15px 0 10px!important}
 .xp-detail .xp-rail{gap:10px!important}
 .xp-detail .xp-rail .xp-card{flex:0 0 160px!important}
+
+
+/* Stronger compact sizing for product detail screen - mobile */
+@media(max-width:699px){
+  .xp-detail .xp-detail-info{padding:12px 20px!important}
+  .xp-detail .xp-detail-info h1{font-size:16px!important;line-height:1.25!important;margin:4px 0 6px!important}
+  .xp-detail .xp-detail-info .xp-rating{font-size:12px!important;margin:6px 0!important}
+  .xp-detail .xp-detail-info .xp-price{font-size:14px!important;margin:9px 0!important}
+  .xp-detail .xp-detail-info .xp-price b{font-size:20px!important}
+  .xp-detail .xp-detail-info .xp-price del{font-size:11px!important}
+  .xp-detail .xp-detail-info .xp-price span{font-size:9px!important;padding:3px 5px!important}
+  .xp-detail .xp-detail-info .xp-stock{font-size:11px!important;line-height:1.3!important;margin:7px 0 10px!important}
+  .xp-detail .xp-detail-info h3{font-size:13px!important;line-height:1.25!important;margin:8px 0 6px!important}
+  .xp-detail .xp-variants{gap:7px!important;margin:6px 0 11px!important}
+  .xp-detail .xp-variants button{min-width:42px!important;padding:6px 10px!important;font-size:11px!important;border-radius:8px!important}
+  .xp-detail .xp-benefits{gap:5px!important;padding:7px 0!important}
+  .xp-detail .xp-benefits span{padding:5px 7px!important;font-size:10px!important;line-height:1.15!important}
+  .xp-detail .xp-detail-info h2{font-size:17px!important;line-height:1.25!important;margin:11px 0 8px!important}
+  .xp-detail .xp-rail{gap:8px!important}
+  .xp-detail .xp-rail .xp-card{flex:0 0 135px!important}
+  .xp-detail .xp-rail .xp-card b{font-size:11px!important}
+  .xp-detail .xp-rail .xp-card strong{font-size:13px!important}
+}

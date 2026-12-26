@@ -738,3 +738,9 @@
 .fk-account-action i{font-size:21px;color:#8792a2;font-style:normal}
 .fk-account-note{margin-top:14px;padding:12px;border-radius:9px;background:#f5f7fa;color:#697586;font-size:11px;line-height:1.55}
 .fk-cats{scroll-margin-top:12px}
+
+
+/* Consistent professional outline icons in the homepage bottom navigation only */
+.fk-bottom button>svg{display:block;width:23px;height:23px;flex:0 0 23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fk-bottom button{gap:3px}
+.fk-bottom button small{line-height:1.2}

@@ -1037,3 +1037,8 @@
 .price-row{display:flex!important;align-items:baseline!important;flex-wrap:nowrap!important;white-space:nowrap!important;gap:7px!important}
 .price-row b{order:1!important}.price-row del{order:2!important}
 @media(max-width:380px){.fk-orange-shelf .fk-small-products{grid-auto-columns:calc((100% - 12px)/1.85)!important}.fk-orange-shelf .fk-small-product .fk-mini-photo{height:142px!important}.product-photo{height:198px!important}}
+
+
+/* User request: make every main storefront product photo tile slightly taller, without changing card width or text layout. */
+@media(max-width:760px){.fk-product-grid .product-photo{height:216px!important;min-height:216px!important;aspect-ratio:auto!important}}
+@media(min-width:761px){.fk-product-grid .product-photo{height:232px!important;min-height:232px!important;aspect-ratio:auto!important}}

@@ -1077,12 +1077,13 @@
 .fk-mid-heading>span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#172337;color:#fff;font-size:24px}
 .fk-two-row-rail{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-columns:150px;gap:10px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 8px;scroll-snap-type:x proximity;scrollbar-width:thin}
 .fk-mid-product{min-width:0;display:flex;flex-direction:column;gap:5px;padding:8px;text-align:left;color:#172337;background:#fff;border:1px solid #e9edf2;border-radius:10px;scroll-snap-align:start}
-.fk-mid-photo{height:112px;display:grid;place-items:center;overflow:hidden;background:#f3f4f6;border-radius:7px}
+.fk-mid-photo{height:126px;position:relative;display:grid;place-items:center;overflow:hidden;background:#f3f4f6;border-radius:7px}
 .fk-mid-photo img{width:100%;height:100%;object-fit:contain}
+.fk-mid-discount{position:absolute;top:7px;left:7px;z-index:1;padding:4px 7px;border-radius:6px;background:linear-gradient(110deg,#c21878,#f05b32);color:#fff;font-size:10px;font-style:normal;font-weight:850;line-height:1.2;box-shadow:0 1px 4px #0002}
 .fk-mid-product>b{font-size:11px;line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.6em}
 .fk-mid-rating{font-size:9px;color:#16834d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fk-mid-price{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .fk-mid-price strong{font-size:13px}
 .fk-mid-price del{font-size:9px;color:#8a95a5}
 .fk-mid-price em{font-size:9px;font-style:normal;font-weight:800;color:#fff;background:#c21878;border-radius:5px;padding:3px 5px}
-@media(max-width:760px){.fk-mid-products{margin:13px 0 16px;padding:13px 0 9px}.fk-mid-heading h2{font-size:17px}.fk-two-row-rail{grid-auto-columns:132px;gap:8px}.fk-mid-product{padding:7px;gap:4px}.fk-mid-photo{height:98px}.fk-mid-product>b{font-size:10px}.fk-mid-price strong{font-size:12px}}
+@media(max-width:760px){.fk-mid-products{margin:13px 0 16px;padding:13px 0 9px}.fk-mid-heading h2{font-size:17px}.fk-two-row-rail{grid-auto-columns:132px;gap:8px}.fk-mid-product{padding:7px;gap:4px}.fk-mid-photo{height:112px}.fk-mid-product>b{font-size:10px}.fk-mid-price strong{font-size:12px}}

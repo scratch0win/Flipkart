@@ -1051,3 +1051,19 @@
 .fk-orange-head:has(.fk-top-banner)>.fk-top-banner img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;object-position:center!important;margin:0!important}
 .admin-banner-card[data-slot="hero"] .admin-banner-preview{aspect-ratio:1536/1010!important;width:100%!important;max-height:none!important;overflow:hidden!important}
 .admin-banner-card[data-slot="hero"] .admin-banner-preview img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important}
+
+
+/* Product titles use only the height their text needs; no reserved blank line. */
+.product-info h3,
+.product-card .product-info h3{
+  height:auto!important;
+  min-height:0!important;
+  max-height:2.7em!important;
+  margin:3px 0 3px!important;
+  line-height:1.35!important;
+  display:-webkit-box!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:2!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}

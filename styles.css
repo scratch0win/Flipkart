@@ -1042,3 +1042,12 @@
 /* User request: make every main storefront product photo tile slightly taller, without changing card width or text layout. */
 @media(max-width:760px){.fk-product-grid .product-photo{height:216px!important;min-height:216px!important;aspect-ratio:auto!important}}
 @media(min-width:761px){.fk-product-grid .product-photo{height:232px!important;min-height:232px!important;aspect-ratio:auto!important}}
+
+
+/* Top banner upload: replace the entire header with the uploaded image, full-bleed and without side gaps. */
+.fk-orange-head:has(.fk-top-banner){padding:0!important;margin:0!important;background:none!important;overflow:hidden!important;line-height:0!important}
+.fk-orange-head:has(.fk-top-banner):before{display:none!important}
+.fk-orange-head:has(.fk-top-banner)>.fk-top-banner{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;aspect-ratio:auto!important;overflow:hidden!important;background:transparent!important;line-height:0!important}
+.fk-orange-head:has(.fk-top-banner)>.fk-top-banner img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;object-position:center!important;margin:0!important}
+.admin-banner-card[data-slot="hero"] .admin-banner-preview{aspect-ratio:1536/1010!important;width:100%!important;max-height:none!important;overflow:hidden!important}
+.admin-banner-card[data-slot="hero"] .admin-banner-preview img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important}

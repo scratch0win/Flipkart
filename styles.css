@@ -1067,3 +1067,22 @@
   overflow:hidden!important;
   text-overflow:ellipsis!important;
 }
+
+
+/* Ten editable catalogue products: two stacked rows in a sideways-scroll rail. */
+.fk-mid-products{margin:17px 0 20px;padding:16px 0 12px;background:#fff;color:#172337}
+.fk-mid-heading{display:flex;align-items:center;justify-content:space-between;margin:0 2px 12px}
+.fk-mid-heading small{display:block;margin-bottom:4px;color:#2874f0;font-size:9px;font-weight:900;letter-spacing:1.2px}
+.fk-mid-heading h2{margin:0;font-size:19px;line-height:1.2;font-weight:850}
+.fk-mid-heading>span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#172337;color:#fff;font-size:24px}
+.fk-two-row-rail{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-columns:150px;gap:10px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 8px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.fk-mid-product{min-width:0;display:flex;flex-direction:column;gap:5px;padding:8px;text-align:left;color:#172337;background:#fff;border:1px solid #e9edf2;border-radius:10px;scroll-snap-align:start}
+.fk-mid-photo{height:112px;display:grid;place-items:center;overflow:hidden;background:#f3f4f6;border-radius:7px}
+.fk-mid-photo img{width:100%;height:100%;object-fit:contain}
+.fk-mid-product>b{font-size:11px;line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.6em}
+.fk-mid-rating{font-size:9px;color:#16834d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fk-mid-price{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.fk-mid-price strong{font-size:13px}
+.fk-mid-price del{font-size:9px;color:#8a95a5}
+.fk-mid-price em{font-size:9px;font-style:normal;font-weight:800;color:#fff;background:#c21878;border-radius:5px;padding:3px 5px}
+@media(max-width:760px){.fk-mid-products{margin:13px 0 16px;padding:13px 0 9px}.fk-mid-heading h2{font-size:17px}.fk-two-row-rail{grid-auto-columns:132px;gap:8px}.fk-mid-product{padding:7px;gap:4px}.fk-mid-photo{height:98px}.fk-mid-product>b{font-size:10px}.fk-mid-price strong{font-size:12px}}

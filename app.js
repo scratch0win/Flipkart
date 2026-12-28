@@ -176,5 +176,5 @@ async function initAdminProducts(){
  try{await load();}catch(e){list.textContent=e.message;}
 }
 
-function start(){render();if(!isAdmin())loadCatalog();}
+function start(){if(isAdmin()){render();return;}const root=document.getElementById("app");if(root)root.innerHTML='<div class="boot">Loading your store…</div>';loadCatalog();}
 window.addEventListener("popstate",start);start();

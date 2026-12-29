@@ -1414,3 +1414,8 @@
 .photo-rating-badge b{font-size:10px!important;font-weight:750!important;color:#20252b!important}
 .photo-rating-badge i{display:block!important;width:1px!important;height:12px!important;background:#c7ccd2!important}
 .photo-rating-badge small{font-size:9px!important;font-weight:600!important;color:#515b66!important}
+
+/* Ensure rating badge is visible on recommendation photos in product detail */
+.pdp2-card-photo{position:relative!important;overflow:hidden!important}
+.pdp2-card-photo .photo-rating-badge{left:7px!important;bottom:7px!important;z-index:5!important}
+.pdp2-card-photo img{display:block!important}

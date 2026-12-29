@@ -827,9 +827,10 @@
 .fk-main-banner.has-custom-image .main-banner-copy,.fk-main-banner.has-custom-image .buy-stamp{color:#fff;text-shadow:0 1px 5px #0008}
 .fk-main-banner.has-custom-image .banner-cta{background:#ffe500;color:#172337;text-shadow:none}
 /* Manually swiped product image gallery; no autoplay */
-.pdp2-gallery{overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
-.pdp2-gallery-track{display:flex;height:100%;will-change:transform;transform:translate3d(0,0,0)}
-.pdp2-gallery-slide{position:relative;display:flex;flex:0 0 auto;height:100%;align-items:center;justify-content:center;overflow:hidden}
+.pdp2-gallery{display:block;overflow-x:auto;overflow-y:hidden;touch-action:pan-x pan-y;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.pdp2-gallery::-webkit-scrollbar{display:none}
+.pdp2-gallery-track{display:flex;width:100%;height:100%;transform:none!important;will-change:auto}
+.pdp2-gallery-slide{position:relative;display:flex;flex:0 0 100%;width:100%;height:100%;align-items:center;justify-content:center;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always}
 .pdp2-gallery-slide img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
 .pdp2-gallery-dots i{cursor:pointer}
 @media(prefers-reduced-motion:reduce){.pdp2-gallery-track{scroll-behavior:auto}}

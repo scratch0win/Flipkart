@@ -1114,3 +1114,7 @@
 .xp-detail .xp-photo-dots{height:34px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;background:#fff!important}
 .xp-detail .xp-photo-dots button{width:8px!important;height:8px!important;min-width:8px!important;padding:0!important;border:0!important;border-radius:50%!important;background:#d6d9de!important}
 .xp-detail .xp-photo-dots button.active{width:19px!important;min-width:19px!important;border-radius:10px!important;background:#2874f0!important}
+
+/* Confirm-details checkout background should reach both screen edges; keep cards inset by their own padding. */
+.xp-page:has(.xp-checkout)>.xp-content{padding:0!important}
+.xp-page:has(.xp-checkout)>.xp-content>.xp-checkout{width:100%;box-sizing:border-box}

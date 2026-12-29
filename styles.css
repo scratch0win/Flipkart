@@ -1103,3 +1103,14 @@
 .pdp2-image-dots{display:flex!important;justify-content:center!important;align-items:center!important;gap:7px!important;min-height:18px!important}
 .pdp2-image-dots i{display:block!important;width:7px!important;height:7px!important;flex:0 0 7px!important;border-radius:50%!important;background:#c8cdd4!important;cursor:pointer}
 .pdp2-image-dots i.on{width:18px!important;flex-basis:18px!important;border-radius:8px!important;background:#2874f0!important}
+
+
+/* Active experience.js product gallery: native Android finger swipe + dots */
+.xp-detail .xp-hero-photo{overflow:hidden!important;touch-action:pan-y!important}
+.xp-detail .xp-photo-track{position:absolute!important;inset:0!important;display:flex!important;width:100%!important;height:100%!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior-x:contain!important;touch-action:pan-x pan-y!important}
+.xp-detail .xp-photo-track::-webkit-scrollbar{display:none!important}
+.xp-detail .xp-photo-slide{position:relative!important;display:block!important;flex:0 0 100%!important;width:100%!important;height:100%!important;scroll-snap-align:start!important;scroll-snap-stop:always!important}
+.xp-detail .xp-photo-slide img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;pointer-events:none!important;user-select:none!important;-webkit-user-drag:none!important}
+.xp-detail .xp-photo-dots{height:34px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;background:#fff!important}
+.xp-detail .xp-photo-dots button{width:8px!important;height:8px!important;min-width:8px!important;padding:0!important;border:0!important;border-radius:50%!important;background:#d6d9de!important}
+.xp-detail .xp-photo-dots button.active{width:19px!important;min-width:19px!important;border-radius:10px!important;background:#2874f0!important}

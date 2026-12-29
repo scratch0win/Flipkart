@@ -1394,3 +1394,9 @@
 .xp-detail .xp-ref-services .xp-service-icon svg{display:block!important;width:36px!important;height:36px!important}
 .xp-detail .xp-ref-services>div:nth-child(2) .xp-service-icon,.xp-detail .xp-ref-services>div:nth-child(3) .xp-service-icon{background:#f5f6f8!important;color:#2878e8!important;border:0!important}
 .xp-detail .xp-ref-services small{font-size:12px!important;font-weight:500!important;color:#111!important;line-height:1.35!important;text-align:center!important}
+
+/* Domestic assurance badge: document with overlapping verified shield */
+.xp-detail .xp-ref-domestic .xp-domestic-icon{position:relative!important;display:grid!important;place-items:center!important;flex:0 0 54px!important;width:54px!important;height:54px!important;padding:4px!important;background:#fff!important;border-radius:10px!important;color:inherit!important;font-size:initial!important}
+.xp-detail .xp-ref-domestic .xp-domestic-icon svg{display:block!important;width:46px!important;height:46px!important}
+.xp-detail .xp-ref-domestic{gap:14px!important;min-height:84px!important}
+.xp-detail .xp-ref-domestic{font-size:15px!important;font-weight:500!important}

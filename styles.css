@@ -1164,3 +1164,90 @@
 .product-open:focus,.product-open:active,.product-card:focus,.product-card:active{
   outline:none!important;box-shadow:none!important;
 }
+
+
+/* Marketplace-style product details page sections */
+.pdp2-page{background:#fff!important;color:#111!important}
+.pdp2-page .pdp2-header{height:52px!important;box-shadow:0 1px 4px #0000000d}
+.pdp2-page .pdp2-main{max-width:760px!important;background:#fff}
+.pdp2-page .pdp2-hero{margin:0!important}
+.pdp2-page .pdp2-image{height:min(94vw,430px)!important;min-height:270px!important;max-height:430px!important;padding:12px 22px!important}
+.pdp2-page .pdp2-summary{padding:12px 16px 16px!important}
+.pdp2-page .pdp2-brand{font-size:12px!important;color:#111!important;text-transform:none!important;letter-spacing:0!important}
+.pdp2-page .pdp2-summary h1{font-size:16px!important;line-height:1.45!important;font-weight:400!important}
+.pdp2-page .pdp2-rating{margin:8px 0 14px!important;gap:9px!important}
+.pdp2-page .pdp2-rating b{background:#16834d!important;font-size:11px!important}
+.pdp2-page .pdp2-rating span{font-size:11px!important;color:#444!important}
+.pdp2-page .pdp2-deal-label{font-size:13px;font-weight:800;margin:14px 0 8px}
+.pdp2-page .pdp2-price{gap:8px!important;align-items:center!important}
+.pdp2-page .pdp2-price strong{font-size:26px!important;font-weight:800!important}
+.pdp2-page .pdp2-price del{font-size:16px!important;color:#555!important}
+.pdp2-page .pdp2-discount{font-size:17px!important;color:#14834b!important}
+.pdp2-page .pdp2-saving{margin-top:10px;padding:11px 13px;background:#e6f8ef;border-radius:8px;color:#147d49;font-size:13px;font-weight:600}
+.pdp2-page .pdp2-tax{font-size:11px!important}
+.pdp2-page .pdp2-section{margin:0!important;padding:18px 16px!important;border-bottom:1px solid #e8e8e8!important;background:#fff!important}
+.pdp2-page .pdp2-section h2{font-size:19px!important;font-weight:750!important;margin:0 0 13px!important;color:#111!important}
+.pdp2-page .pdp2-emi{margin:10px 0!important;background:#f6f6f6!important;border-radius:18px!important;border:0!important}
+.pdp2-page .pdp2-emi h2,.pdp2-page .pdp2-peace h2,.pdp2-page .pdp2-protection h2{display:flex;justify-content:space-between;align-items:center}
+.pdp2-page .pdp2-emi h2 span,.pdp2-page .pdp2-peace h2 span,.pdp2-page .pdp2-protection h2 span,.pdp2-page .pdp2-all-details h2 span{font-size:18px;color:#555}
+.pdp2-page .pdp2-offer-rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory}
+.pdp2-page .pdp2-offer-rail article{flex:0 0 78%;scroll-snap-align:start;margin:0;padding:13px;border:1px solid #ddd;border-radius:16px;background:#fff}
+.pdp2-page .pdp2-offer-rail article b{font-size:14px!important}
+.pdp2-page .pdp2-offer-rail article p{font-size:12px!important;line-height:1.45!important;color:#444!important}
+.pdp2-page .pdp2-offer-rail article strong{font-size:13px;color:#111}
+.pdp2-page .pdp2-delivery{padding-top:20px!important}
+.pdp2-page .pdp2-delivery-line{padding:12px 10px!important;background:#f5f6f7;border:0!important;border-radius:9px;margin:7px 0;align-items:center}
+.pdp2-page .pdp2-delivery-line>span{font-size:20px!important;color:#444!important}
+.pdp2-page .pdp2-delivery-line b{font-size:13px!important}
+.pdp2-page .pdp2-delivery-line p{font-size:11px!important;color:#555!important}
+.pdp2-page .pdp2-delivery-line button{white-space:nowrap;border:0!important;font-size:11px!important}
+.pdp2-page .pdp2-seller{display:flex;align-items:center;gap:10px;padding:13px 10px;background:#f5f6f7;border-radius:9px;margin-top:7px}
+.pdp2-page .pdp2-seller>span{font-size:20px;color:#444}
+.pdp2-page .pdp2-seller div{flex:1;display:flex;flex-direction:column;gap:4px}
+.pdp2-page .pdp2-seller b{font-size:13px}
+.pdp2-page .pdp2-seller small{font-size:10px;color:#666}
+.pdp2-page .pdp2-seller strong{font-size:11px;white-space:nowrap}
+.pdp2-page .pdp2-peace{margin-top:8px!important}
+.pdp2-page .pdp2-domestic{display:flex;align-items:center;gap:14px;padding:18px;background:#f5f5f5;border-radius:12px;font-size:14px}
+.pdp2-page .pdp2-domestic span{display:grid;place-items:center;width:46px;height:46px;background:#fff;border-radius:8px;color:#2874f0;font-size:22px}
+.pdp2-page .pdp2-services{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.pdp2-page .pdp2-service{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.pdp2-page .pdp2-service span{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:#f5f7fa;color:#2874f0;font-size:20px;font-weight:700}
+.pdp2-page .pdp2-service small{font-size:11px;line-height:1.35;color:#222}
+.pdp2-page .pdp2-recommend{padding-top:19px!important}
+.pdp2-page .pdp2-section-title{margin-bottom:13px}
+.pdp2-page .pdp2-section-title h2{margin:0!important}
+.pdp2-page .pdp2-section-title span{display:grid;place-items:center;width:48px;height:40px;border-radius:24px;background:#171717;color:#fff;font-size:22px}
+.pdp2-page .pdp2-grid{display:flex!important;gap:12px!important;overflow-x:auto!important;padding-bottom:5px;scroll-snap-type:x mandatory}
+.pdp2-page .pdp2-card{flex:0 0 42%!important;scroll-snap-align:start;border:0!important;background:transparent!important;padding:0!important;gap:6px!important}
+.pdp2-page .pdp2-card-photo{height:clamp(170px,43vw,250px)!important;background:#f1f1f1!important;border-radius:12px!important;overflow:hidden}
+.pdp2-page .pdp2-card>b{font-size:12px!important;line-height:1.35!important;min-height:30px!important;font-weight:650!important}
+.pdp2-page .pdp2-card-rating{font-size:10px!important;color:#14834b!important}
+.pdp2-page .pdp2-card>strong{font-size:15px!important}
+.pdp2-page .pdp2-card>del{font-size:11px!important}
+.pdp2-page .pdp2-all-details h2{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px!important}
+.pdp2-page .pdp2-all-details>p{font-size:12px;color:#444;margin:0 0 12px}
+.pdp2-page .pdp2-all-details .pdp2-description{font-size:12px!important;line-height:1.55!important}
+.pdp2-page .pdp2-spec{font-size:12px!important;padding:10px 0!important}
+.pdp2-page .pdp2-protection article{padding:15px;border:1px solid #ddd;border-radius:12px}
+.pdp2-page .pdp2-protect-head{display:flex;justify-content:space-between;gap:8px;padding-bottom:13px;border-bottom:1px solid #eee;font-size:13px}
+.pdp2-page .pdp2-protect-head strong{font-size:12px}
+.pdp2-page .pdp2-protection article p{font-size:11px;color:#555;line-height:1.5}
+.pdp2-page .pdp2-protect-benefit{padding:9px 0;font-size:12px;color:#333}
+.pdp2-page .pdp2-review-score{display:flex;align-items:center;gap:12px}
+.pdp2-page .pdp2-review-score strong{font-size:26px;color:#16834d}
+.pdp2-page .pdp2-review-score span{font-size:13px;color:#444}
+.pdp2-page .pdp2-reviews>p,.pdp2-page .pdp2-qa>p{font-size:12px;color:#555;line-height:1.5}
+.pdp2-page .pdp2-outline{width:100%;height:44px;border:1px solid #ccc;border-radius:24px;background:#fff;font-size:13px;font-weight:700}
+.pdp2-page .pdp2-bank-banner{padding:18px;border-radius:18px;background:linear-gradient(110deg,#fff8d9,#f7e5ef);display:flex;flex-direction:column;gap:8px}
+.pdp2-page .pdp2-bank-banner b{font-size:15px}
+.pdp2-page .pdp2-bank-banner span{font-size:12px;color:#444}
+.pdp2-page .pdp2-interest{background:#f6f6f6!important}
+.pdp2-page .pdp2-interest-row{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:12px;margin-top:8px}
+.pdp2-page .pdp2-interest-row>span:first-child{display:grid;place-items:center;width:52px;height:52px;border-radius:9px;background:#f3f5f8;color:#2874f0;font-size:22px}
+.pdp2-page .pdp2-interest-row div{flex:1;display:flex;flex-direction:column;gap:4px}
+.pdp2-page .pdp2-interest-row b{font-size:13px}
+.pdp2-page .pdp2-interest-row small{font-size:11px;color:#555}
+.pdp2-page .pdp2-buybar{padding:9px 14px calc(9px + env(safe-area-inset-bottom))!important}
+.pdp2-page .pdp2-buybar button{height:52px!important;border-radius:12px!important;background:#ffcc00!important;color:#111!important;font-size:16px!important;font-weight:800!important}
+@media(max-width:420px){.pdp2-page .pdp2-card{flex-basis:44%!important}.pdp2-page .pdp2-card-photo{height:175px!important}}

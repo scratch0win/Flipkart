@@ -829,7 +829,7 @@
 /* Manually swiped product image gallery; no autoplay */
 .pdp2-gallery{display:block;overflow-x:auto;overflow-y:hidden;touch-action:pan-x pan-y;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .pdp2-gallery::-webkit-scrollbar{display:none}
-.pdp2-gallery-track{display:flex;width:100%;height:100%;transform:none!important;will-change:auto}
+.pdp2-gallery-track{display:flex;width:100%;height:100%;will-change:transform}
 .pdp2-gallery-slide{position:relative;display:flex;flex:0 0 100%;width:100%;height:100%;align-items:center;justify-content:center;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always}
 .pdp2-gallery-slide img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
 .pdp2-gallery-dots i{cursor:pointer}

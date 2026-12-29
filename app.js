@@ -112,8 +112,18 @@ function showProduct(id){
  document.getElementById("pdp2-wish").onclick=()=>{wish=wish.includes(p.id)?wish.filter(x=>x!==p.id):[...wish,p.id];save();document.getElementById("pdp2-wish").textContent=wish.includes(p.id)?"♥":"♡";};
  document.getElementById("pdp2-location").onclick=()=>toast("Delivery location selection will be available with customer accounts.");
  const galleryFrame=document.getElementById("pdp2-gallery"),galleryTrack=document.getElementById("pdp2-gallery-track"),galleryDots=[...document.querySelectorAll("[data-gallery-dot]")];let galleryIndex=0,dragStart=0,dragDelta=0,dragging=false;
- const galleryThumbs=[...document.querySelectorAll("[data-gallery-thumb]")];const snapGallery=n=>{galleryIndex=Math.max(0,Math.min(gallery.length-1,n));galleryTrack.style.transition="transform .38s cubic-bezier(.22,.75,.25,1)";galleryTrack.style.transform="translate3d(-"+(galleryIndex*100/Math.max(1,gallery.length))+"%,0,0)";galleryDots.forEach((d,i)=>d.classList.toggle("on",i===galleryIndex));galleryThumbs.forEach((d,i)=>d.classList.toggle("active",i===galleryIndex));galleryThumbs[galleryIndex]?.scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"});};galleryThumbs.forEach(d=>d.addEventListener("click",()=>snapGallery(Number(d.dataset.galleryThumb))));
- if(galleryFrame&&gallery.length>1){galleryFrame.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;dragging=true;dragStart=e.clientX;dragDelta=0;galleryTrack.style.transition="none";galleryFrame.setPointerCapture(e.pointerId);});galleryFrame.addEventListener("pointermove",e=>{if(!dragging)return;dragDelta=e.clientX-dragStart;galleryTrack.style.transform="translate3d(calc(-"+(galleryIndex*100/gallery.length)+"% + "+dragDelta+"px),0,0)";});const endGalleryDrag=()=>{if(!dragging)return;dragging=false;const threshold=Math.max(35,galleryFrame.clientWidth*.12);snapGallery(Math.abs(dragDelta)>threshold?galleryIndex+(dragDelta<0?1:-1):galleryIndex);};galleryFrame.addEventListener("pointerup",endGalleryDrag);galleryFrame.addEventListener("pointercancel",endGalleryDrag);galleryDots.forEach(d=>d.addEventListener("click",()=>snapGallery(Number(d.dataset.galleryDot))));}
+ const galleryThumbs=[...document.querySelectorAll("[data-gallery-thumb]")];
+ const galleryOffset=()=>galleryIndex*(galleryFrame?.clientWidth||0);
+ const snapGallery=n=>{galleryIndex=Math.max(0,Math.min(gallery.length-1,n));galleryTrack.style.transition="transform .38s cubic-bezier(.22,.75,.25,1)";galleryTrack.style.transform="translate3d(-"+galleryOffset()+"px,0,0)";galleryDots.forEach((d,i)=>d.classList.toggle("on",i===galleryIndex));galleryThumbs.forEach((d,i)=>d.classList.toggle("active",i===galleryIndex));galleryThumbs[galleryIndex]?.scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"});};
+ galleryThumbs.forEach(d=>d.addEventListener("click",()=>snapGallery(Number(d.dataset.galleryThumb))));
+ if(galleryFrame&&galleryTrack&&gallery.length>1){
+  galleryFrame.style.touchAction="pan-y";
+  galleryFrame.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;dragging=true;dragStart=e.clientX;dragDelta=0;galleryTrack.style.transition="none";try{galleryFrame.setPointerCapture(e.pointerId);}catch(_){}});
+  galleryFrame.addEventListener("pointermove",e=>{if(!dragging)return;dragDelta=e.clientX-dragStart;galleryTrack.style.transform="translate3d("+(-galleryOffset()+dragDelta)+"px,0,0)";});
+  const endGalleryDrag=()=>{if(!dragging)return;dragging=false;const threshold=Math.max(35,galleryFrame.clientWidth*.12);snapGallery(Math.abs(dragDelta)>threshold?galleryIndex+(dragDelta<0?1:-1):galleryIndex);};
+  galleryFrame.addEventListener("pointerup",endGalleryDrag);galleryFrame.addEventListener("pointercancel",endGalleryDrag);
+  galleryDots.forEach(d=>d.addEventListener("click",()=>snapGallery(Number(d.dataset.galleryDot))));
+ }
  document.querySelectorAll("[data-pdp2-product]").forEach(b=>b.addEventListener("click",()=>{showProduct(b.dataset.pdp2Product);window.scrollTo(0,0);}));
  document.getElementById("pdp2-buy").onclick=()=>toast("Secure checkout is not enabled yet.");
  window.scrollTo(0,0);

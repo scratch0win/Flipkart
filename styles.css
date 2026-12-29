@@ -1400,3 +1400,10 @@
 .xp-detail .xp-ref-domestic .xp-domestic-icon svg{display:block!important;width:46px!important;height:46px!important}
 .xp-detail .xp-ref-domestic{gap:14px!important;min-height:84px!important}
 .xp-detail .xp-ref-domestic{font-size:15px!important;font-weight:500!important}
+
+/* Delivery location, delivery estimate and seller icons */
+.xp-detail .xp-ref-info>.xp-detail-icon,.xp-detail .xp-ref-seller>.xp-detail-icon{flex:0 0 32px!important;width:32px!important;height:32px!important;display:grid!important;place-items:center!important;background:transparent!important;color:#30343a!important;font-size:initial!important;border-radius:0!important}
+.xp-detail .xp-ref-info>.xp-detail-icon svg,.xp-detail .xp-ref-seller>.xp-detail-icon svg{display:block!important;width:28px!important;height:28px!important}
+.xp-detail .xp-ref-info.blue>.xp-detail-icon{color:#30343a!important}
+.xp-detail .xp-ref-info:not(.blue)>.xp-detail-icon{flex-basis:34px!important;width:34px!important}
+.xp-detail .xp-ref-seller>.xp-detail-icon{flex-basis:30px!important;width:30px!important}

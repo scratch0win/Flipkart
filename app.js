@@ -112,11 +112,18 @@ function showProduct(id){
  document.getElementById("pdp2-wish").onclick=()=>{wish=wish.includes(p.id)?wish.filter(x=>x!==p.id):[...wish,p.id];save();document.getElementById("pdp2-wish").textContent=wish.includes(p.id)?"♥":"♡";};
  document.getElementById("pdp2-location").onclick=()=>toast("Delivery location selection will be available with customer accounts.");
  const galleryFrame=document.getElementById("pdp2-gallery"),galleryTrack=document.getElementById("pdp2-gallery-track"),galleryDots=[...document.querySelectorAll("[data-gallery-dot]")];
- const galleryThumbs=[...document.querySelectorAll("[data-gallery-thumb]")];let galleryIndex=0;
- const updateGalleryIndex=()=>{if(!galleryFrame||!gallery.length)return;const w=galleryFrame.clientWidth||1;const next=Math.max(0,Math.min(gallery.length-1,Math.round(galleryFrame.scrollLeft/w)));if(next===galleryIndex)return;galleryIndex=next;galleryDots.forEach((d,i)=>d.classList.toggle("on",i===galleryIndex));galleryThumbs.forEach((d,i)=>d.classList.toggle("active",i===galleryIndex));};
- const snapGallery=n=>{if(!galleryFrame)return;galleryIndex=Math.max(0,Math.min(gallery.length-1,n));galleryFrame.scrollTo({left:galleryIndex*galleryFrame.clientWidth,behavior:"smooth"});galleryDots.forEach((d,i)=>d.classList.toggle("on",i===galleryIndex));galleryThumbs.forEach((d,i)=>d.classList.toggle("active",i===galleryIndex));galleryThumbs[galleryIndex]?.scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"});};
- if(galleryFrame&&galleryTrack&&gallery.length>1){galleryFrame.addEventListener("scroll",updateGalleryIndex,{passive:true});galleryThumbs.forEach(d=>d.addEventListener("click",()=>snapGallery(Number(d.dataset.galleryThumb))));galleryDots.forEach(d=>{d.style.cursor="pointer";d.addEventListener("click",()=>snapGallery(Number(d.dataset.galleryDot)));});}
- window.addEventListener("resize",()=>{if(galleryFrame&&gallery.length>1)galleryFrame.scrollLeft=galleryIndex*galleryFrame.clientWidth;},{passive:true});
+ const galleryThumbs=[...document.querySelectorAll("[data-gallery-thumb]")];let galleryIndex=0,dragStartX=0,dragStartY=0,draggingGallery=false,dragPointer=null;
+ if(galleryTrack){galleryTrack.style.setProperty("--gallery-count",String(Math.max(1,gallery.length)));galleryTrack.style.width=(Math.max(1,gallery.length)*100)+"%";}
+ const paintGallery=(animate=true,offset=0)=>{if(!galleryTrack)return;galleryTrack.style.transition=animate?"transform 320ms cubic-bezier(.22,.75,.25,1)":"none";galleryTrack.style.transform="translate3d(calc(-"+(galleryIndex*100/Math.max(1,gallery.length))+"% + "+offset+"px),0,0)";galleryDots.forEach((d,i)=>d.classList.toggle("on",i===galleryIndex));galleryThumbs.forEach((d,i)=>d.classList.toggle("active",i===galleryIndex));};
+ const snapGallery=n=>{galleryIndex=Math.max(0,Math.min(gallery.length-1,n));paintGallery(true);galleryThumbs[galleryIndex]?.scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"});};
+ if(galleryFrame&&galleryTrack&&gallery.length>1){
+  galleryFrame.style.touchAction="pan-y";
+  galleryFrame.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;draggingGallery=true;dragPointer=e.pointerId;dragStartX=e.clientX;dragStartY=e.clientY;galleryTrack.style.transition="none";galleryFrame.setPointerCapture(e.pointerId);});
+  galleryFrame.addEventListener("pointermove",e=>{if(!draggingGallery||e.pointerId!==dragPointer)return;const dx=e.clientX-dragStartX,dy=e.clientY-dragStartY;if(Math.abs(dy)>Math.abs(dx)*1.15){draggingGallery=false;paintGallery(true);return;}paintGallery(false,dx);});
+  const finishGalleryDrag=e=>{if(!draggingGallery||e.pointerId!==dragPointer)return;const dx=e.clientX-dragStartX;draggingGallery=false;dragPointer=null;const threshold=Math.max(36,galleryFrame.clientWidth*.16);if(Math.abs(dx)>threshold)galleryIndex=Math.max(0,Math.min(gallery.length-1,galleryIndex+(dx<0?1:-1)));paintGallery(true);};
+  galleryFrame.addEventListener("pointerup",finishGalleryDrag);galleryFrame.addEventListener("pointercancel",finishGalleryDrag);galleryThumbs.forEach(d=>d.addEventListener("click",()=>snapGallery(Number(d.dataset.galleryThumb))));galleryDots.forEach(d=>{d.style.cursor="pointer";d.addEventListener("click",()=>snapGallery(Number(d.dataset.galleryDot)));});
+ }else paintGallery(false);
+ window.addEventListener("resize",()=>paintGallery(false),{passive:true});
  document.querySelectorAll("[data-pdp2-product]").forEach(b=>b.addEventListener("click",()=>{showProduct(b.dataset.pdp2Product);window.scrollTo(0,0);}));
  document.getElementById("pdp2-buy").onclick=()=>toast("Secure checkout is not enabled yet.");
  window.scrollTo(0,0);

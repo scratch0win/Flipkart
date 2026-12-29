@@ -1388,3 +1388,9 @@
 .xp-detail .xp-ref-services>div:nth-child(2) .xp-service-icon{background:linear-gradient(145deg,#effaf5,#e5f6ee)!important;color:#138653!important;border-color:#d9f0e4!important}
 .xp-detail .xp-ref-services>div:nth-child(3) .xp-service-icon{background:linear-gradient(145deg,#f2f3ff,#e9ebff)!important;color:#4a55b8!important;border-color:#e0e3ff!important}
 .xp-detail .xp-ref-services small{font-size:11px!important;font-weight:600!important;color:#333!important;line-height:1.35!important}
+
+/* Reference-matched assurance icon tiles */
+.xp-detail .xp-ref-services .xp-service-icon{width:48px!important;height:48px!important;display:grid!important;place-items:center!important;border-radius:12px!important;background:#f5f6f8!important;color:#2878e8!important;border:0!important;box-shadow:none!important;padding:4px!important}
+.xp-detail .xp-ref-services .xp-service-icon svg{display:block!important;width:36px!important;height:36px!important}
+.xp-detail .xp-ref-services>div:nth-child(2) .xp-service-icon,.xp-detail .xp-ref-services>div:nth-child(3) .xp-service-icon{background:#f5f6f8!important;color:#2878e8!important;border:0!important}
+.xp-detail .xp-ref-services small{font-size:12px!important;font-weight:500!important;color:#111!important;line-height:1.35!important;text-align:center!important}

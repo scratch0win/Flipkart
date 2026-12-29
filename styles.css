@@ -1251,3 +1251,79 @@
 .pdp2-page .pdp2-buybar{padding:9px 14px calc(9px + env(safe-area-inset-bottom))!important}
 .pdp2-page .pdp2-buybar button{height:52px!important;border-radius:12px!important;background:#ffcc00!important;color:#111!important;font-size:16px!important;font-weight:800!important}
 @media(max-width:420px){.pdp2-page .pdp2-card{flex-basis:44%!important}.pdp2-page .pdp2-card-photo{height:175px!important}}
+
+
+/* Full Flipkart-like long-form product detail page */
+.xp-detail{background:#fff!important;color:#111!important}
+.xp-detail .xp-hero-photo{background:#fff!important}
+.xp-detail .xp-detail-info{background:#fff!important}
+.xp-detail .xp-detail-info .xp-brand{font-size:13px!important;color:#111!important}
+.xp-detail .xp-detail-info h1{font-size:17px!important;line-height:1.4!important;font-weight:400!important}
+.xp-detail .xp-detail-info .xp-rating{font-size:12px!important;color:#16834d!important}
+.xp-detail .xp-deal-label{font-size:13px;font-weight:800;margin:14px 0 8px}
+.xp-detail .xp-price{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:16px}
+.xp-detail .xp-price b{font-size:27px!important;font-weight:800!important;color:#111}
+.xp-detail .xp-price del{font-size:16px!important;color:#555}
+.xp-detail .xp-off-label{font-size:17px;font-weight:800;color:#16834d}
+.xp-detail .xp-savings{margin-top:10px;padding:11px 13px;background:#e6f8ef;border-radius:8px;color:#147d49;font-size:13px;font-weight:600}
+.xp-detail .xp-tax-note{display:block;margin-top:6px;font-size:11px;color:#666}
+.xp-detail .xp-ref-section{padding:18px 16px;background:#fff;border-bottom:1px solid #e8e8e8}
+.xp-detail .xp-ref-section h2{font-size:19px;font-weight:750;margin:0 0 13px;color:#111}
+.xp-detail .xp-ref-title{display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:750;margin-bottom:13px}
+.xp-detail .xp-ref-title h2{margin:0;font-size:19px}
+.xp-detail .xp-ref-title>span:not(.xp-ref-arrow){font-size:18px;color:#555}
+.xp-detail .xp-offer-panel{margin:10px 0;background:#f6f6f6;border-radius:18px;border:0}
+.xp-detail .xp-ref-offer-rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory}
+.xp-detail .xp-ref-offer-rail article{flex:0 0 78%;padding:13px;border:1px solid #ddd;border-radius:16px;background:#fff;scroll-snap-align:start}
+.xp-detail .xp-ref-offer-rail article b{font-size:14px}
+.xp-detail .xp-ref-offer-rail article p{font-size:12px;line-height:1.45;color:#444}
+.xp-detail .xp-ref-offer-rail article strong{font-size:13px}
+.xp-detail .xp-ref-info{display:flex;align-items:center;gap:11px;padding:12px 10px;margin:7px 0;background:#f5f6f7;border-radius:9px}
+.xp-detail .xp-ref-info.blue{background:#edf8ff}
+.xp-detail .xp-ref-info>span{font-size:20px;color:#444}
+.xp-detail .xp-ref-info div{flex:1;display:flex;flex-direction:column;gap:4px}
+.xp-detail .xp-ref-info b{font-size:13px}
+.xp-detail .xp-ref-info small{font-size:11px;color:#555}
+.xp-detail .xp-ref-info button{border:0;background:transparent;font-size:20px}
+.xp-detail .xp-ref-seller{display:flex;align-items:center;gap:10px;padding:13px 10px;background:#f5f6f7;border-radius:9px;margin-top:7px}
+.xp-detail .xp-ref-seller>span{font-size:20px}
+.xp-detail .xp-ref-seller div{flex:1;display:flex;flex-direction:column;gap:4px}
+.xp-detail .xp-ref-seller b{font-size:13px}
+.xp-detail .xp-ref-seller small{font-size:10px;color:#666}
+.xp-detail .xp-ref-seller strong{font-size:11px}
+.xp-detail .xp-ref-domestic{display:flex;align-items:center;gap:14px;padding:18px;background:#f5f5f5;border-radius:12px;font-size:14px}
+.xp-detail .xp-ref-domestic span{display:grid;place-items:center;width:46px;height:46px;background:#fff;border-radius:8px;color:#2874f0;font-size:22px}
+.xp-detail .xp-ref-services{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.xp-detail .xp-ref-services>div{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.xp-detail .xp-ref-services b{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:#f5f7fa;color:#2874f0;font-size:20px}
+.xp-detail .xp-ref-services small{font-size:11px;line-height:1.35}
+.xp-detail .xp-ref-arrow{display:grid;place-items:center;width:48px;height:40px;border-radius:24px;background:#171717;color:#fff;font-size:22px}
+.xp-detail .xp-ref-products .xp-rail{gap:12px!important;overflow-x:auto!important;padding-bottom:6px;scroll-snap-type:x mandatory}
+.xp-detail .xp-ref-products .xp-card{flex:0 0 42%!important;scroll-snap-align:start}
+.xp-detail .xp-ref-products .xp-card img{background:#f1f1f1;border-radius:12px;object-fit:contain}
+.xp-detail .xp-ref-products .xp-card b{font-size:12px!important;line-height:1.35}
+.xp-detail .xp-ref-products .xp-card strong{font-size:15px!important}
+.xp-detail .xp-ref-accordion{padding:16px!important}
+.xp-detail .xp-ref-accordion>button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0;background:transparent;text-align:left}
+.xp-detail .xp-ref-accordion>button span{display:flex;flex-direction:column;gap:5px}
+.xp-detail .xp-ref-accordion>button b{font-size:19px}
+.xp-detail .xp-ref-accordion>button small{font-size:12px;color:#444}
+.xp-detail .xp-ref-accordion>button i{font-size:20px;font-style:normal;background:#f5f5f5;border-radius:9px;padding:9px 13px}
+.xp-detail .xp-ref-accordion .xp-acc-body{padding-top:14px;font-size:12px;line-height:1.5}
+.xp-detail .xp-ref-accordion .xp-acc-body p{font-size:12px;color:#444}
+.xp-detail .xp-ref-protection{padding:15px;border:1px solid #ddd;border-radius:12px}
+.xp-detail .xp-ref-protection>div{display:flex;justify-content:space-between;gap:8px;padding-bottom:13px;border-bottom:1px solid #eee;font-size:13px}
+.xp-detail .xp-ref-protection p{font-size:11px;color:#555;line-height:1.5}
+.xp-detail .xp-ref-protection small{display:block;padding:8px 0;font-size:12px}
+.xp-detail .xp-ref-bank-banner{padding:18px;border-radius:18px;background:linear-gradient(110deg,#fff8d9,#f7e5ef);display:flex;flex-direction:column;gap:8px}
+.xp-detail .xp-ref-bank-banner b{font-size:15px}
+.xp-detail .xp-ref-bank-banner span{font-size:12px;color:#444}
+.xp-detail .xp-ref-interest{background:#f6f6f6}
+.xp-detail .xp-ref-interest-row{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:12px;margin-top:8px}
+.xp-detail .xp-ref-interest-row>span{display:grid;place-items:center;width:52px;height:52px;border-radius:9px;background:#f3f5f8;color:#2874f0;font-size:22px}
+.xp-detail .xp-ref-interest-row div{flex:1;display:flex;flex-direction:column;gap:4px}
+.xp-detail .xp-ref-interest-row b{font-size:13px}
+.xp-detail .xp-ref-interest-row small{font-size:11px;color:#555}
+.xp-detail .xp-ref-interest-row i{font-style:normal;font-size:20px}
+.xp-detail .xp-buybar button{background:#ffcc00!important;color:#111!important;border-radius:12px!important;font-size:16px!important;font-weight:800!important}
+@media(max-width:420px){.xp-detail .xp-ref-products .xp-card{flex-basis:44%!important}}

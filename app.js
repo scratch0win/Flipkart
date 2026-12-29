@@ -197,4 +197,4 @@ async function initAdminProducts(){
 }
 
 function start(){if(isAdmin()){render();return;}const root=document.getElementById("app");if(root)root.innerHTML='<div class="boot">Loading your store…</div>';loadCatalog();}
-window.addEventListener("popstate",start);start();
+start();

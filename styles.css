@@ -1547,3 +1547,9 @@
 .xp-order-pending>button{width:100%;padding:13px;border-radius:9px;background:#2874f0;color:#fff;font-weight:750}
 .xp-order-pending>button+button{background:#edf3ff;color:#205fc4}
 .xp-two button{cursor:pointer}
+
+/* Keep the single shared bottom navigation above storefront content */
+.fk-bottom{z-index:1000!important;pointer-events:auto!important}
+.fk-bottom button{pointer-events:auto!important;touch-action:manipulation}
+.xp-page{position:relative;z-index:1}
+.xp-content{padding-bottom:110px}

@@ -1559,3 +1559,13 @@
 .xp-order-history>strong.xp-history-status.xp-status-pending{background:#dc2626;color:#fff}
 .xp-order-history>strong.xp-history-status.xp-status-confirmed{background:#16a34a;color:#fff}
 .xp-order-history>strong.xp-history-status.xp-status-rejected{background:#6b7280;color:#fff}
+
+
+/* Smooth, lightweight transitions between Play, Categories, Account and Cart */
+@keyframes xp-route-enter{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.xp-page.xp-route-enter{animation:xp-route-enter .24s cubic-bezier(.2,.75,.25,1) both;will-change:opacity,transform}
+::view-transition-old(root){animation:xp-view-out .16s ease both}
+::view-transition-new(root){animation:xp-view-in .24s cubic-bezier(.2,.75,.25,1) both}
+@keyframes xp-view-out{to{opacity:0}}
+@keyframes xp-view-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.xp-page.xp-route-enter,::view-transition-old(root),::view-transition-new(root){animation:none!important}}

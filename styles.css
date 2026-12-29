@@ -1553,3 +1553,9 @@
 .fk-bottom button{pointer-events:auto!important;touch-action:manipulation}
 .xp-page{position:relative;z-index:1}
 .xp-content{padding-bottom:110px}
+
+/* Clear order status badges */
+.xp-order-history>strong.xp-history-status{display:inline-flex;align-items:center;justify-content:center;min-width:88px;border-radius:6px;padding:7px 13px;font-size:13px;font-weight:800;letter-spacing:.2px}
+.xp-order-history>strong.xp-history-status.xp-status-pending{background:#dc2626;color:#fff}
+.xp-order-history>strong.xp-history-status.xp-status-confirmed{background:#16a34a;color:#fff}
+.xp-order-history>strong.xp-history-status.xp-status-rejected{background:#6b7280;color:#fff}

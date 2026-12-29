@@ -1118,3 +1118,16 @@
 /* Confirm-details checkout background should reach both screen edges; keep cards inset by their own padding. */
 .xp-page:has(.xp-checkout)>.xp-content{padding:0!important}
 .xp-page:has(.xp-checkout)>.xp-content>.xp-checkout{width:100%;box-sizing:border-box}
+
+/* Explicit searchable brand picker in admin product form */
+.ap-brand-field{display:grid;gap:6px;min-width:0}
+.ap-brand-field>label{font-size:11px;font-weight:700;color:#465468}
+.ap-brand-control,.ap-brand-search{display:flex;gap:8px;align-items:stretch}
+.ap-brand-control input,.ap-brand-search input{flex:1;min-width:0}
+.ap-brand-control button,.ap-brand-search button{white-space:nowrap;min-height:40px;padding:0 14px;border:0;border-radius:8px;background:#2874f0;color:#fff;font-size:12px;font-weight:750}
+.ap-brand-panel{grid-column:1/-1;padding:10px;border:1px solid #cfd8e5;border-radius:10px;background:#fff}
+.ap-brand-panel[hidden]{display:none!important}
+.ap-brand-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-height:210px;overflow:auto;margin-top:9px}
+.ap-brand-result{padding:9px;text-align:left;border:1px solid #dce3ec;border-radius:8px;background:#f8fafc;color:#263448;font-size:12px}
+.ap-brand-custom{margin-top:9px;padding:8px 12px;border:0;border-radius:8px;background:#edf1f6;color:#334155;font-size:12px}
+@media(max-width:560px){.ap-brand-control{display:grid;grid-template-columns:minmax(0,1fr) auto}.ap-brand-control button{padding:0 11px}.ap-brand-results{grid-template-columns:1fr}}

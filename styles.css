@@ -1419,3 +1419,9 @@
 .pdp2-card-photo{position:relative!important;overflow:hidden!important}
 .pdp2-card-photo .photo-rating-badge{left:7px!important;bottom:7px!important;z-index:5!important}
 .pdp2-card-photo img{display:block!important}
+
+
+/* Compact brand text directly below rating only */
+.pdp2-page .pdp2-brand-line,.xp-detail .xp-brand-line{display:flex!important;align-items:center!important;gap:6px!important;margin:5px 0 12px!important;font-size:10px!important;line-height:1.3!important;color:#666!important;font-weight:400!important}
+.pdp2-page .pdp2-brand-line b,.xp-detail .xp-brand-line b{font-size:10px!important;color:#222!important;font-weight:600!important}
+.pdp2-page .pdp2-brand-line span,.xp-detail .xp-brand-line span{font-size:10px!important;color:#777!important}

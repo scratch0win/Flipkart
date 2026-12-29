@@ -1380,3 +1380,11 @@
  .xp-detail .xp-ref-products .xp-card{flex-basis:43%!important}
  .xp-detail .xp-ref-products .xp-card img{height:158px!important}
 }
+
+/* Professional service assurance icons */
+.xp-detail .xp-ref-services>div{gap:9px!important}
+.xp-detail .xp-ref-services .xp-service-icon{width:48px!important;height:48px!important;display:grid!important;place-items:center!important;border-radius:14px!important;background:linear-gradient(145deg,#f1f7ff,#eaf2ff)!important;color:#1768c5!important;border:1px solid #e0ebfb!important;box-shadow:0 2px 5px #164f8910!important}
+.xp-detail .xp-ref-services .xp-service-icon svg{display:block!important;width:25px!important;height:25px!important}
+.xp-detail .xp-ref-services>div:nth-child(2) .xp-service-icon{background:linear-gradient(145deg,#effaf5,#e5f6ee)!important;color:#138653!important;border-color:#d9f0e4!important}
+.xp-detail .xp-ref-services>div:nth-child(3) .xp-service-icon{background:linear-gradient(145deg,#f2f3ff,#e9ebff)!important;color:#4a55b8!important;border-color:#e0e3ff!important}
+.xp-detail .xp-ref-services small{font-size:11px!important;font-weight:600!important;color:#333!important;line-height:1.35!important}

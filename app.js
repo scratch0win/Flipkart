@@ -112,16 +112,23 @@ function showProduct(id){
  document.getElementById("pdp2-wish").onclick=()=>{wish=wish.includes(p.id)?wish.filter(x=>x!==p.id):[...wish,p.id];save();document.getElementById("pdp2-wish").textContent=wish.includes(p.id)?"♥":"♡";};
  document.getElementById("pdp2-location").onclick=()=>toast("Delivery location selection will be available with customer accounts.");
  const galleryFrame=document.getElementById("pdp2-gallery"),galleryTrack=document.getElementById("pdp2-gallery-track"),galleryDots=[...document.querySelectorAll("[data-gallery-dot]")];
- const galleryThumbs=[...document.querySelectorAll("[data-gallery-thumb]")];let galleryIndex=0,dragStartX=0,dragStartY=0,draggingGallery=false,dragPointer=null;
- if(galleryTrack){galleryTrack.style.setProperty("--gallery-count",String(Math.max(1,gallery.length)));galleryTrack.style.width=(Math.max(1,gallery.length)*100)+"%";}
- const paintGallery=(animate=true,offset=0)=>{if(!galleryTrack)return;galleryTrack.style.transition=animate?"transform 320ms cubic-bezier(.22,.75,.25,1)":"none";galleryTrack.style.transform="translate3d(calc(-"+(galleryIndex*100/Math.max(1,gallery.length))+"% + "+offset+"px),0,0)";galleryDots.forEach((d,i)=>d.classList.toggle("on",i===galleryIndex));galleryThumbs.forEach((d,i)=>d.classList.toggle("active",i===galleryIndex));};
- const snapGallery=n=>{galleryIndex=Math.max(0,Math.min(gallery.length-1,n));paintGallery(true);galleryThumbs[galleryIndex]?.scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"});};
- if(galleryFrame&&galleryTrack&&gallery.length>1){
+ const galleryThumbs=[...document.querySelectorAll("[data-gallery-thumb]")];let galleryIndex=0,touchX=0,touchY=0,touchDragging=false,horizontalTouch=false,mouseX=0,mouseDragging=false;
+ const galleryCount=Math.max(1,gallery.length);
+ if(galleryTrack){galleryTrack.style.width=(galleryCount*100)+"%";galleryTrack.style.setProperty("--gallery-count",String(galleryCount));}
+ const paintGallery=(animate=true,offset=0)=>{if(!galleryTrack)return;galleryTrack.style.transition=animate?"transform 300ms ease-out":"none";galleryTrack.style.transform="translate3d(calc(-"+(galleryIndex*100/galleryCount)+"% + "+offset+"px),0,0)";galleryDots.forEach((d,i)=>d.classList.toggle("on",i===galleryIndex));galleryThumbs.forEach((d,i)=>d.classList.toggle("active",i===galleryIndex));};
+ const snapGallery=n=>{galleryIndex=Math.max(0,Math.min(galleryCount-1,n));paintGallery(true);galleryThumbs[galleryIndex]?.scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"});};
+ if(galleryFrame&&galleryTrack&&galleryCount>1){
   galleryFrame.style.touchAction="pan-y";
-  galleryFrame.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;draggingGallery=true;dragPointer=e.pointerId;dragStartX=e.clientX;dragStartY=e.clientY;galleryTrack.style.transition="none";galleryFrame.setPointerCapture(e.pointerId);});
-  galleryFrame.addEventListener("pointermove",e=>{if(!draggingGallery||e.pointerId!==dragPointer)return;const dx=e.clientX-dragStartX,dy=e.clientY-dragStartY;if(Math.abs(dy)>Math.abs(dx)*1.15){draggingGallery=false;paintGallery(true);return;}paintGallery(false,dx);});
-  const finishGalleryDrag=e=>{if(!draggingGallery||e.pointerId!==dragPointer)return;const dx=e.clientX-dragStartX;draggingGallery=false;dragPointer=null;const threshold=Math.max(36,galleryFrame.clientWidth*.16);if(Math.abs(dx)>threshold)galleryIndex=Math.max(0,Math.min(gallery.length-1,galleryIndex+(dx<0?1:-1)));paintGallery(true);};
-  galleryFrame.addEventListener("pointerup",finishGalleryDrag);galleryFrame.addEventListener("pointercancel",finishGalleryDrag);galleryThumbs.forEach(d=>d.addEventListener("click",()=>snapGallery(Number(d.dataset.galleryThumb))));galleryDots.forEach(d=>{d.style.cursor="pointer";d.addEventListener("click",()=>snapGallery(Number(d.dataset.galleryDot)));});
+  galleryFrame.addEventListener("touchstart",e=>{if(!e.touches.length)return;touchX=e.touches[0].clientX;touchY=e.touches[0].clientY;touchDragging=true;horizontalTouch=false;galleryTrack.style.transition="none";},{passive:true});
+  galleryFrame.addEventListener("touchmove",e=>{if(!touchDragging||!e.touches.length)return;const dx=e.touches[0].clientX-touchX,dy=e.touches[0].clientY-touchY;if(!horizontalTouch&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.1)horizontalTouch=true;if(horizontalTouch){e.preventDefault();paintGallery(false,dx);}},{passive:false});
+  const endTouch=()=>{if(!touchDragging)return;touchDragging=false;if(horizontalTouch){const dx=(event.changedTouches&&event.changedTouches[0]?event.changedTouches[0].clientX:touchX)-touchX;const threshold=Math.max(35,galleryFrame.clientWidth*.15);if(Math.abs(dx)>threshold)galleryIndex=Math.max(0,Math.min(galleryCount-1,galleryIndex+(dx<0?1:-1)));}horizontalTouch=false;paintGallery(true);};
+  galleryFrame.addEventListener("touchend",e=>{if(!touchDragging)return;const dx=e.changedTouches&&e.changedTouches[0]?e.changedTouches[0].clientX-touchX:0;touchDragging=false;if(horizontalTouch&&Math.abs(dx)>Math.max(35,galleryFrame.clientWidth*.15))galleryIndex=Math.max(0,Math.min(galleryCount-1,galleryIndex+(dx<0?1:-1)));horizontalTouch=false;paintGallery(true);},{passive:true});
+  galleryFrame.addEventListener("touchcancel",()=>{touchDragging=false;horizontalTouch=false;paintGallery(true);},{passive:true});
+  galleryFrame.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button!==0)return;mouseDragging=true;mouseX=e.clientX;galleryTrack.style.transition="none";galleryFrame.setPointerCapture(e.pointerId);});
+  galleryFrame.addEventListener("pointermove",e=>{if(!mouseDragging)return;paintGallery(false,e.clientX-mouseX);});
+  const endMouse=e=>{if(!mouseDragging)return;const dx=e.clientX-mouseX;mouseDragging=false;if(Math.abs(dx)>Math.max(35,galleryFrame.clientWidth*.15))galleryIndex=Math.max(0,Math.min(galleryCount-1,galleryIndex+(dx<0?1:-1)));paintGallery(true);};
+  galleryFrame.addEventListener("pointerup",endMouse);galleryFrame.addEventListener("pointercancel",endMouse);
+  galleryThumbs.forEach(d=>d.addEventListener("click",()=>snapGallery(Number(d.dataset.galleryThumb))));galleryDots.forEach(d=>{d.style.cursor="pointer";d.addEventListener("click",()=>snapGallery(Number(d.dataset.galleryDot)));});
  }else paintGallery(false);
  window.addEventListener("resize",()=>paintGallery(false),{passive:true});
  document.querySelectorAll("[data-pdp2-product]").forEach(b=>b.addEventListener("click",()=>{showProduct(b.dataset.pdp2Product);window.scrollTo(0,0);}));

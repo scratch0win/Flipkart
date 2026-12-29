@@ -119,7 +119,7 @@
   const acc=e.target.closest("[data-xp-accordion]");if(acc){state.open=state.open===acc.dataset.xpAccordion?"":acc.dataset.xpAccordion;showProduct(state.product.id);return}
   const heart=e.target.closest("[data-xp-wishlist]");if(heart){e.preventDefault();heart.classList.toggle("is-liked");heart.setAttribute("aria-label",heart.classList.contains("is-liked")?"Remove from wishlist":"Add to wishlist");return}
   if(e.target.closest("[data-xp-buy]")){checkout();return}
-  const back=e.target.closest("[data-xp-back]");if(back){if(history.state?.xpPage)history.back();else home();return}
+  const back=e.target.closest("[data-xp-back]");if(back){if((state.page==="product"||state.page==="checkout"||state.page==="payment")&&history.state?.xpPage===state.page){history.back();}else{home();}return}
   const pay=e.target.closest("[data-xp-pay]");if(pay){state.payment=pay.dataset.xpPay;payment();return}
   if(e.target.closest("[data-xp-orders]")){showOrders();return}
   if(e.target.closest("[data-xp-confirm-paid]")){await finalizeReturnedPayment();return}

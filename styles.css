@@ -1138,3 +1138,12 @@
 .ap-brand-control .ap-brand-search-trigger{position:absolute;right:5px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:34px;height:34px;min-height:34px;padding:0;border:0;border-radius:7px;background:#2874f0;color:#fff;cursor:pointer}
 .ap-brand-control .ap-brand-search-trigger svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
 .ap-brand-control .ap-brand-search-trigger:active{background:#1558c0}
+
+
+/* Product detail: show admin-managed rating count and slightly compact controls */
+@media(max-width:699px){
+  .xp-detail .xp-hero-photo .xp-heart{width:44px!important;height:44px!important;font-size:23px!important}
+  .xp-detail .xp-hero-photo>span{padding:7px 9px!important;font-size:13px!important}
+  .xp-detail .xp-buybar{padding:8px 14px calc(8px + env(safe-area-inset-bottom))!important}
+  .xp-detail .xp-buybar button{height:50px!important;min-height:50px!important;font-size:15px!important}
+}

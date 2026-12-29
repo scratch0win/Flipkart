@@ -1534,3 +1534,16 @@
 .fk-customer-orders .fk-orders-empty{text-align:center;padding:24px 12px;border:1px dashed #d7dfeb;border-radius:12px}
 .admin-order-status.status-confirmed{background:#e4f7ec;color:#16834d}
 @media(max-width:600px){.fk-checkout-card{margin:10px auto}.fk-checkout-form{padding:14px}.fk-order-result-card{padding:22px 16px}}
+
+/* Account and order history repair */
+.xp-order-history,.xp-order-pending{background:#fff;border:1px solid #e7ebf1;border-radius:14px;padding:16px;margin:12px 0;display:flex;flex-direction:column;gap:9px;color:#202124}
+.xp-order-history>strong.xp-history-status{align-self:flex-start;background:#fff4d6;color:#8a5a00;border-radius:20px;padding:5px 10px;font-size:12px}
+.xp-order-history>strong.xp-history-status:first-of-type{margin-top:4px}
+.xp-order-history p,.xp-order-history small,.xp-order-pending p{color:#667085;line-height:1.5;margin:0}
+.xp-order-history details{padding-top:8px;border-top:1px solid #edf0f4;font-size:13px}
+.xp-order-pending{margin:18px 14px;padding:22px;text-align:center;align-items:center}
+.xp-order-pending h2{margin:4px 0;font-size:23px}
+.xp-order-pending h3{margin:8px 0;color:#2874f0}
+.xp-order-pending>button{width:100%;padding:13px;border-radius:9px;background:#2874f0;color:#fff;font-weight:750}
+.xp-order-pending>button+button{background:#edf3ff;color:#205fc4}
+.xp-two button{cursor:pointer}

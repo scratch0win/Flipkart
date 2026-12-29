@@ -1147,3 +1147,20 @@
   .xp-detail .xp-buybar{padding:8px 14px calc(8px + env(safe-area-inset-bottom))!important}
   .xp-detail .xp-buybar button{height:50px!important;min-height:50px!important;font-size:15px!important}
 }
+
+
+/* Prevent Android browser's blue touch/selection overlay on product cards and images */
+*,*::before,*::after{-webkit-tap-highlight-color:transparent!important}
+.product-card,.product-open,.product-photo,.product-photo img,.product-info,
+.fk-mid-product,.fk-mid-photo,.fk-mid-photo img,
+.fk-small-product,.fk-small-product img,.fk-wish-card,.fk-wish-card img{
+  -webkit-tap-highlight-color:transparent!important;
+  -webkit-user-select:none!important;user-select:none!important;
+}
+.product-card ::selection,.product-open ::selection,.product-photo ::selection,
+.fk-mid-product ::selection,.fk-small-product ::selection,.fk-wish-card ::selection{
+  background:transparent!important;color:inherit!important;
+}
+.product-open:focus,.product-open:active,.product-card:focus,.product-card:active{
+  outline:none!important;box-shadow:none!important;
+}

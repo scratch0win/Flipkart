@@ -1131,3 +1131,10 @@
 .ap-brand-result{padding:9px;text-align:left;border:1px solid #dce3ec;border-radius:8px;background:#f8fafc;color:#263448;font-size:12px}
 .ap-brand-custom{margin-top:9px;padding:8px 12px;border:0;border-radius:8px;background:#edf1f6;color:#334155;font-size:12px}
 @media(max-width:560px){.ap-brand-control{display:grid;grid-template-columns:minmax(0,1fr) auto}.ap-brand-control button{padding:0 11px}.ap-brand-results{grid-template-columns:1fr}}
+
+/* Brand picker: put the search icon button inside the right edge of the field. */
+.ap-brand-control{position:relative;display:block;min-width:0}
+.ap-brand-control input{display:block;width:100%;min-height:42px;padding-right:52px!important}
+.ap-brand-control .ap-brand-search-trigger{position:absolute;right:5px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:34px;height:34px;min-height:34px;padding:0;border:0;border-radius:7px;background:#2874f0;color:#fff;cursor:pointer}
+.ap-brand-control .ap-brand-search-trigger svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.ap-brand-control .ap-brand-search-trigger:active{background:#1558c0}

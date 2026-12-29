@@ -1092,3 +1092,13 @@
 .fk-mid-price del{font-size:9px;color:#8a95a5}
 .fk-mid-price em{font-size:9px;font-style:normal;font-weight:800;color:#fff;background:#c21878;border-radius:5px;padding:3px 5px}
 @media(max-width:760px){.fk-mid-products{margin:13px 0 16px;padding:13px 0 9px}.fk-mid-heading h2{font-size:17px}.fk-two-row-rail{grid-auto-columns:132px;gap:8px}.fk-mid-product{padding:7px;gap:4px}.fk-mid-photo{height:145px}.fk-mid-product>b{font-size:10px}.fk-mid-price strong{font-size:12px}}
+
+
+/* Reliable touch swipe for multi-photo product gallery. */
+.pdp2-gallery{touch-action:pan-y!important;overflow:hidden!important;position:relative!important;}
+.pdp2-gallery-track{display:flex!important;height:100%!important;transition:transform .38s cubic-bezier(.22,.75,.25,1);}
+.pdp2-gallery-slide{flex:0 0 auto!important;min-width:0!important;}
+.pdp2-gallery-slide img{pointer-events:none!important;user-select:none!important;-webkit-user-drag:none!important;}
+.pdp2-image-dots{display:flex;justify-content:center;align-items:center;gap:7px;min-height:18px;}
+.pdp2-image-dots i{display:block;width:7px;height:7px;border-radius:50%;background:#c8cdd4;}
+.pdp2-image-dots i.on{width:18px;border-radius:8px;background:#2874f0;}

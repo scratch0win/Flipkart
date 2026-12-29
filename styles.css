@@ -1407,3 +1407,10 @@
 .xp-detail .xp-ref-info.blue>.xp-detail-icon{color:#30343a!important}
 .xp-detail .xp-ref-info:not(.blue)>.xp-detail-icon{flex-basis:34px!important;width:34px!important}
 .xp-detail .xp-ref-seller>.xp-detail-icon{flex-basis:30px!important;width:30px!important}
+
+/* Compact rating + review-count badge anchored to the lower-left of product photos */
+.product-photo,.fk-mini-photo,.fk-mid-photo{position:relative!important}
+.photo-rating-badge{position:absolute!important;left:8px!important;bottom:8px!important;z-index:3!important;display:inline-flex!important;align-items:center!important;gap:6px!important;min-height:23px!important;padding:3px 7px!important;border-radius:5px!important;background:rgba(255,255,255,.97)!important;color:#20252b!important;box-shadow:0 1px 4px rgba(0,0,0,.14)!important;font-size:10px!important;line-height:1!important;white-space:nowrap!important}
+.photo-rating-badge b{font-size:10px!important;font-weight:750!important;color:#20252b!important}
+.photo-rating-badge i{display:block!important;width:1px!important;height:12px!important;background:#c7ccd2!important}
+.photo-rating-badge small{font-size:9px!important;font-weight:600!important;color:#515b66!important}

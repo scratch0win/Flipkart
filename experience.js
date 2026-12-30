@@ -16,7 +16,7 @@
  function showCart(){state.page="cart";$("#app").innerHTML=shell("My Cart",`<div class="xp-empty"><div>🛒</div><h2>Your cart is waiting</h2><p>Choose a product and use Buy Now to continue.</p><button data-xp-nav="home">Continue shopping</button></div>`,"cart")}
  function showProduct(id,fromHistory=false){
   const p=products().find(x=>String(x.id)===String(id));if(!p)return;
-  if(!fromHistory){if(state.page==="home"||state.page==="categories"||state.page==="play"||state.page==="account"||state.page==="cart")history.replaceState({xpPage:"home"},"",location.pathname+location.search);history.pushState({xpPage:"product",productId:String(id)},"",location.pathname+location.search);}
+  if(!fromHistory){history.pushState({xpPage:"product",productId:String(id)},"",location.pathname+location.search);}
   const isNewProduct=String(state.product?.id)!==String(p.id);state.page="product";state.product=p;
   if(isNewProduct){state.variant=p.color_variants?.[0]?.name||"";state.variantImage=p.color_variants?.[0]?.image_url||"";}
   const all=products(),similar=all.filter(x=>String(x.id)!==String(p.id)),gallery=[...new Set([p.image,...(Array.isArray(p.gallery_urls)?p.gallery_urls:[])].filter(Boolean))];

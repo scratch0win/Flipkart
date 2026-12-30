@@ -110,6 +110,17 @@
 
  function showReturnedPaymentPrompt(){let draft;try{draft=JSON.parse(sessionStorage.getItem("fk-pending-payment-draft")||"null")}catch{}if(!draft?.token)return;$("#app").innerHTML=shell("Payment return",'<div class="xp-order-pending"><h2>Did your UPI payment succeed?</h2><p>Only confirm if your UPI app showed a successful payment. Your order will then be saved as <b>Pending verification</b> until the store admin checks the payment.</p><strong>'+money(draft.amount)+'</strong><button type="button" data-xp-confirm-paid>I have completed the payment</button><button type="button" data-xp-back-to-payment>Return to payment options</button></div>',"account");}
  async function finalizeReturnedPayment(){if(finalizeReturnedPayment.running)return;let draft;try{draft=JSON.parse(sessionStorage.getItem("fk-pending-payment-draft")||"null")}catch{}if(!draft?.token||!draft?.payload)return;finalizeReturnedPayment.running=true;try{const response=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(draft.payload)});const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.error||"Could not save the order.");const saved=JSON.parse(localStorage.getItem("fk-order-tokens")||"[]");localStorage.setItem("fk-order-tokens",JSON.stringify([draft.token,...saved.filter(x=>x!==draft.token)].slice(0,30)));sessionStorage.removeItem("fk-pending-payment-draft");sessionStorage.removeItem("fk-upi-app-left");state.page="order-pending";sessionStorage.setItem("fk-pending-back-home","1");history.replaceState({xpPage:"order-pending"},"",location.pathname+location.search);$("#app").innerHTML=shell("Order Status",'<div class="xp-order-pending"><div class="xp-pending-icon">✓</div><h2>Order submitted</h2><p>Your order is <b>Pending verification</b>. The store admin will verify the payment and update the status.</p><h3>'+esc(result.order?.order_number||"") +'</h3><button type="button" data-xp-orders>View My Orders</button><button type="button" data-xp-nav="home">Back to Home</button></div>',"account");}catch(err){finalizeReturnedPayment.running=false;toast(err.message||"Could not save your order.");return;}finalizeReturnedPayment.running=false;}
+ // Restore the payment chooser when the customer returns from a UPI app.
+ // Keep the page on the chooser, reset the launch button, and never show an automatic success prompt.
+ function restorePaymentChooser(){
+  if(state.page!=="payment")return;
+  const button=document.querySelector("[data-xp-continue-pay]");
+  if(button){button.disabled=false;button.innerHTML='Continue to payment <span>→</span>';}
+  const page=document.querySelector(".xp-payment-page");
+  if(page){page.scrollTop=0;window.scrollTo({top:0,behavior:"instant"});document.documentElement.scrollTop=0;document.body.scrollTop=0;}
+ }
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")restorePaymentChooser();});
+ window.addEventListener("pageshow",restorePaymentChooser);
  // Do not auto-open a payment confirmation prompt when the customer returns, refreshes, or cancels an app launch. Confirmation is always an explicit button tap.
  document.addEventListener("click",async e=>{
   const product=e.target.closest("[data-xp-product],[data-product]");if(product){const id=product.dataset.xpProduct||product.dataset.product;if(id){e.preventDefault();e.stopImmediatePropagation();showProduct(id);return}}

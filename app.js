@@ -27,7 +27,7 @@ function render(){
  if(isAdmin()){if(adminUnlocked)renderAdmin();else renderAdminLogin();return;}
  const matching=products.filter(p=>(active==="For You"||p.category.toLowerCase()===active.toLowerCase())&&(!query||(p.name+" "+p.category).toLowerCase().includes(query.toLowerCase())));
  const featured=matching.length?matching:products;
- const shelfProducts=[...featured].sort((a,b)=>Number(b.badge==="Featured")-Number(a.badge==="Featured"));
+ const shelfProducts=products.filter(p=>p.badge==="Featured");
  const middleShelfIds=["396374bb-9e9e-49e0-82e0-f9c93546c7af","67403ebd-0057-48eb-9024-c418ae601007","de2ab4d6-f1d4-43e1-9792-ae68bab40125","96d67d65-ea07-4290-aac5-41f0dc76f192","60bdd09e-10f4-4f64-a2ad-a64bb66a0f42","47f072f7-0b43-4d6c-b04c-e8447a1f036c","bccee09e-0389-4916-a28b-aade522351d3","0dd43219-cdff-4825-be66-a7f52d009465","c91d8f54-19a6-4035-a606-4c71682c504a","433c07bf-110a-4218-b59f-599859d1d5a9"];
  const middleShelfProducts=middleShelfIds.map(id=>products.find(x=>String(x.id)===id)).filter(Boolean);
  const promoSlides=[{title:"Party speakers",deal:"Up to 60% off",sub:"SONY, LG & more",emoji:"🔊"},{title:"Smart watches",deal:"Deals you’ll love",sub:"Explore top brands",emoji:"⌚"},{title:"Everyday style",deal:"Min. 50% off",sub:"Fresh fashion picks",emoji:"👟"}];

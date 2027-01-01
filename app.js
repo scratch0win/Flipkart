@@ -77,7 +77,7 @@ function bind(){
    const track=promoCarousel.querySelector(".fk-promo-track");
    let startX=0,startY=0,dragging=false;
    const down=e=>{if(e.pointerType==="mouse"&&e.button!==0)return;dragging=true;startX=e.clientX;startY=e.clientY;track.style.transition="none";promoCarousel.classList.add("is-dragging");promoCarousel.setPointerCapture(e.pointerId);};
-   const move=e=>{if(!dragging)return;const dx=e.clientX-startX,dy=e.clientY-startY;if(Math.abs(dy)>Math.abs(dx)*1.2){dragging=false;track.style.transition="";promoCarousel.classList.remove("is-dragging");return;}track.style.transform="translate3d(calc(-"+(slide*100/3)+"% + "+dx+"px),0,0)";};
+   const move=e=>{if(!dragging)return;const dx=e.clientX-startX,dy=e.clientY-startY;if(Math.abs(dy)>Math.abs(dx)*1.2){dragging=false;track.style.transition="";promoCarousel.classList.remove("is-dragging");return;}track.style.transform="translate3d(calc(-"+(slide*25)+"% + "+dx+"px),0,0)";};
    const up=e=>{if(!dragging)return;dragging=false;const dx=e.clientX-startX;promoCarousel.classList.remove("is-dragging");track.style.transition="";if(Math.abs(dx)>Math.max(42,promoCarousel.clientWidth*.14))setSlide((slide+(dx<0?1:2))%3);else setSlide(slide);};
    promoCarousel.addEventListener("pointerdown",down);promoCarousel.addEventListener("pointermove",move);promoCarousel.addEventListener("pointerup",up);promoCarousel.addEventListener("pointercancel",up);
   }

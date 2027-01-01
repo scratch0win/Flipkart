@@ -1623,3 +1623,6 @@
 .admin-edit-modal-body>.admin-product-form{margin:0}
 body.admin-edit-open{overflow:hidden}
 @media(max-width:600px){.admin-edit-modal{padding:0;align-items:flex-end}.admin-edit-dialog{width:100%;max-height:94vh;border-radius:17px 17px 0 0;padding:0 14px 18px}.admin-edit-dialog>header{margin:0 -14px 13px;padding:14px}.admin-edit-dialog>header h2{font-size:17px}}
+
+/* Product destination field for each promotional banner. */
+.admin-banner-link-label{display:block;margin:12px 0 5px;color:#465468;font-size:11px;font-weight:750}.admin-banner-link-input{display:block;width:100%;min-height:40px;padding:9px 10px;border:1px solid #dce3ec;border-radius:8px;background:#fff;color:#263448;font:inherit;font-size:12px;outline:none}.admin-banner-link-input:focus{border-color:#2874f0;box-shadow:0 0 0 2px #2874f022}.custom-promo-banner-link{display:block;width:100%;height:100%;touch-action:pan-y}.custom-promo-banner-link .custom-promo-banner{display:block;width:100%;height:100%}

@@ -13,7 +13,7 @@ const demo=[
 {id:"demo-8",name:"Portable Mini Speaker",category:"Electronics",price:899,old:1699,rating:"4.2",badge:"Deal",image:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=700&q=85",source:"demo"}
 ];
 const cats=[["For You","✨"],["Fashion","👕"],["Mobiles","📱"],["Electronics","🎧"],["Beauty","🧴"],["Home","🏠"],["Grocery","🥬"],["Appliances","🧺"]];
-let products=[...demo],active="For You",query="",wish=JSON.parse(localStorage.getItem("fk-wishlist")||"[]"),slide=0,timer=null,promoDragging=false,adminUnlocked=false,adminPassword="",siteBanners={},storeSettings={}; window.__fkProducts=products;
+let products=[...demo],active="For You",query="",wish=JSON.parse(localStorage.getItem("fk-wishlist")||"[]"),slide=1,timer=null,promoDragging=false,adminUnlocked=false,adminPassword="",siteBanners={},storeSettings={}; window.__fkProducts=products;
 const money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const base=()=>new URL("./",document.baseURI).pathname;
@@ -43,7 +43,7 @@ function render(){
  </div>
  <main class="fk-home"><div class="fk-white-panel">
   <div class="panel-handle"></div>
-  <section class="fk-carousel" aria-label="Featured offers"><div class="fk-promo-track">${[0,1,2,0].map(i=>'<div class="fk-promo-slide">'+promoSlideMarkup(i,featured[0])+'</div>').join("")}</div></section>
+  <section class="fk-carousel" aria-label="Featured offers"><div class="fk-promo-track">${[2,0,1,2,0].map(i=>'<div class="fk-promo-slide">'+promoSlideMarkup(i,featured[0])+'</div>').join("")}</div></section>
   <div class="fk-dots"><button data-slide="0" class="${slide===0?'on':''}" aria-label="Offer 1"></button><button data-slide="1" class="${slide===1?'on':''}" aria-label="Offer 2"></button><button data-slide="2" class="${slide===2?'on':''}" aria-label="Offer 3"></button></div>
   <section class="fk-orange-shelf"><div class="shelf-title-line"><div><h2>You, still looking for these?</h2></div><span class="shelf-spark">✦</span></div><div class="fk-small-products">${shelfProducts.map(p=>{const off=p.old&&Number(p.old)>Number(p.price)?Math.round((Number(p.old)-Number(p.price))*100/Number(p.old)):0;return '<button class="fk-small-product" data-product="'+esc(p.id)+'"><div class="fk-mini-photo"><img loading="lazy" src="'+esc(p.image)+'" alt="'+esc(p.name)+'">'+photoRating(p)+'</div><b>'+esc(p.name)+'</b><span class="fk-mini-price"><strong>'+money(p.price)+'</strong>'+(p.old?'<del>'+money(p.old)+'</del>':'')+(off?'<em>'+off+'% off</em>':'')+'</span></button>';}).join("")}</div></section>
   <section class="fk-mid-products"><div class="fk-mid-heading"><div><small>SMARTPHONES & MORE</small><h2>Top picks for you</h2></div><span>›</span></div><div class="fk-two-row-rail">${middleShelfProducts.map(p=>{const off=p.old&&Number(p.old)>Number(p.price)?Math.round((Number(p.old)-Number(p.price))*100/Number(p.old)):0;return '<button class="fk-mid-product" data-product="'+esc(p.id)+'"><div class="fk-mid-photo"><img loading="lazy" src="'+esc(p.image)+'" alt="'+esc(p.name)+'">'+photoRating(p)+(off?'<em class="fk-mid-discount">'+off+'% off</em>':'')+'</div><b>'+esc(p.name)+'</b><span class="fk-mid-price"><strong>'+money(p.price)+'</strong>'+(p.old?'<del>'+money(p.old)+'</del>':'')+'</span></button>';}).join("")}</div></section>
@@ -70,18 +70,7 @@ function render(){
 }
 function toast(msg){const t=document.getElementById("toast");if(!t)return;t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200);}
 function bind(){
- if(timer)clearInterval(timer);timer=setInterval(()=>{if(!promoDragging)setSlide(slide>=2?3:slide+1);},5500);
- const loopTrack=document.querySelector(".fk-promo-track");loopTrack?.addEventListener("transitionend",finishPromoLoop);
-  const promoCarousel=document.querySelector(".fk-carousel");
-  if(promoCarousel){
-   const track=promoCarousel.querySelector(".fk-promo-track");
-   let startX=0,startY=0,dragging=false,axisLocked=false;
-   const restartAuto=()=>{promoDragging=false;if(timer)clearInterval(timer);timer=setInterval(()=>{if(!promoDragging)setSlide(slide>=2?3:slide+1);},5500);};
-   const down=e=>{if(e.pointerType==="mouse"&&e.button!==0)return;dragging=true;axisLocked=false;promoDragging=true;startX=e.clientX;startY=e.clientY;track.style.transition="none";promoCarousel.classList.add("is-dragging");try{promoCarousel.setPointerCapture(e.pointerId);}catch{}};
-   const move=e=>{if(!dragging)return;const dx=e.clientX-startX,dy=e.clientY-startY;if(!axisLocked&&Math.max(Math.abs(dx),Math.abs(dy))<7)return;if(!axisLocked){axisLocked=true;if(Math.abs(dy)>Math.abs(dx)*1.15){dragging=false;track.style.transition="";promoCarousel.classList.remove("is-dragging");restartAuto();return;}}track.style.transform="translate3d(calc(-"+(slide*25)+"% + "+dx+"px),0,0)";};
-   const up=e=>{if(!dragging)return;dragging=false;const dx=e.clientX-startX;promoCarousel.classList.remove("is-dragging");track.style.transition="";if(axisLocked&&Math.abs(dx)>Math.max(42,promoCarousel.clientWidth*.14))setSlide(Math.max(0,Math.min(3,slide+(dx<0?1:-1))));else setSlide(slide);restartAuto();};
-   promoCarousel.addEventListener("pointerdown",down);promoCarousel.addEventListener("pointermove",move);promoCarousel.addEventListener("pointerup",up);promoCarousel.addEventListener("pointercancel",up);
-  }
+ if(timer)clearInterval(timer);timer=setInterval(()=>{if(!promoDragging)setSlide(slide+1);},5500);
  document.getElementById("set-location")?.addEventListener("click",()=>toast("Delivery location selection will be available with customer accounts."));
  document.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.category;render();window.scrollTo({top:0,behavior:"smooth"});}));
  document.querySelectorAll("[data-wish]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const id=b.dataset.wish;wish=wish.includes(id)?wish.filter(x=>x!==id):[...wish,id];save();render();toast(wish.includes(id)?"Saved to wishlist":"Removed from wishlist");}));
@@ -92,12 +81,13 @@ function bind(){
  document.querySelectorAll("[data-slide]").forEach(b=>b.addEventListener("click",()=>setSlide(Number(b.dataset.slide))));
  const promo=document.querySelector(".fk-carousel"),track=document.querySelector(".fk-promo-track");
  if(promo&&track){
-  let startX=0,lastX=0,dragging=false,moved=false,baseX=0;
+  let startX=0,startY=0,lastX=0,lastTime=0,velocity=0,dragging=false,moved=false,axis="";
   const width=()=>promo.getBoundingClientRect().width||1;
-  promo.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;startX=e.clientX;lastX=startX;dragging=true;moved=false;baseX=-slide*width();track.style.transition="none";try{promo.setPointerCapture(e.pointerId);}catch{}});
-  promo.addEventListener("pointermove",e=>{if(!dragging)return;lastX=e.clientX;const dx=lastX-startX;if(Math.abs(dx)>7)moved=true;if(moved)track.style.transform="translate3d("+(baseX+dx)+"px,0,0)";});
-  const finish=e=>{if(!dragging)return;dragging=false;const dx=(e.clientX??lastX)-startX;if(moved){if(Math.abs(dx)>Math.max(38,width()*.16))setSlide(slide+(dx<0?1:-1));else{track.style.transition="transform .28s ease";track.style.transform="translate3d(-"+(slide*25)+"%,0,0)";}window.__fkPromoDraggedUntil=Date.now()+450;}else{track.style.transition="transform .28s ease";track.style.transform="translate3d(-"+(slide*25)+"%,0,0)";}};
-  promo.addEventListener("pointerup",finish);promo.addEventListener("pointercancel",finish);
+  const settle=()=>{track.style.transition="transform .32s cubic-bezier(.2,.75,.25,1)";track.style.transform="translate3d(-"+(slide*20)+"%,0,0)";};
+  const down=e=>{if(e.pointerType==="mouse"&&e.button!==0)return;startX=lastX=e.clientX;startY=e.clientY;lastTime=performance.now();velocity=0;dragging=true;moved=false;axis="";promoDragging=true;track.style.transition="none";try{promo.setPointerCapture(e.pointerId);}catch{}};
+  const move=e=>{if(!dragging)return;const dx=e.clientX-startX,dy=e.clientY-startY,now=performance.now();velocity=(e.clientX-lastX)/Math.max(1,now-lastTime);lastX=e.clientX;lastTime=now;if(!axis&&Math.max(Math.abs(dx),Math.abs(dy))>6)axis=Math.abs(dx)>Math.abs(dy)*1.05?"x":"y";if(axis==="y"){dragging=false;promoDragging=false;track.style.transition="";return;}if(axis==="x"){moved=true;track.style.transform="translate3d(calc(-"+(slide*20)+"% + "+dx+"px),0,0)";}};
+  const finish=e=>{if(!dragging)return;dragging=false;const dx=(e.clientX??lastX)-startX;const flick=Math.abs(velocity)>.32;const threshold=Math.max(26,width()*.09);if(axis==="x"&&(Math.abs(dx)>threshold||flick)){const direction=(Math.abs(dx)>threshold?dx:velocity)<0?1:-1;setSlide(slide+direction);}else settle();if(moved)window.__fkPromoDraggedUntil=Date.now()+500;promoDragging=false;if(timer)clearInterval(timer);timer=setInterval(()=>{if(!promoDragging)setSlide(slide+1);},5500);};
+  promo.addEventListener("pointerdown",down,{passive:true});promo.addEventListener("pointermove",move,{passive:true});promo.addEventListener("pointerup",finish);promo.addEventListener("pointercancel",finish);
   promo.addEventListener("click",e=>{if(Date.now()<(window.__fkPromoDraggedUntil||0)){e.preventDefault();e.stopImmediatePropagation();}},true);
   promo.addEventListener("click",e=>{const link=e.target.closest(".custom-promo-banner-link");if(!link)return;const id=new URL(link.href,location.href).searchParams.get("product");if(!id||!products.some(p=>String(p.id)===String(id)))return;e.preventDefault();history.pushState({fkProduct:id},"",link.href);showProduct(id);window.scrollTo(0,0);},true);
  }
@@ -110,14 +100,15 @@ function promoSlideMarkup(index, fallbackProduct){
  return '<div class="carousel-copy"><span>TOP PICKS FOR YOU</span><h2>'+p[0]+'</h2><b>'+p[1]+'</b><small>'+p[2]+'</small><label>EXPLORE THE COLLECTION <i>›</i></label></div><div class="carousel-product"><img draggable="false" src="'+esc(featuredImage?.image||"")+'" alt="'+esc(featuredImage?.name||"Featured product")+'"><span class="carousel-orbit">'+p[4]+'</span></div>';
 }
 function setSlide(next){
- slide=Math.max(0,Math.min(3,next));
+ slide=Math.max(0,Math.min(4,next));
  const track=document.querySelector(".fk-promo-track");
- if(track){track.style.transition="transform .48s cubic-bezier(.22,.75,.25,1)";track.style.transform="translate3d(-"+(slide*25)+"%,0,0)";}
- document.querySelectorAll("[data-slide]").forEach((b,i)=>b.classList.toggle("on",i===slide%3));
+ if(track){track.style.transition="transform .48s cubic-bezier(.22,.75,.25,1)";track.style.transform="translate3d(-"+(slide*20)+"%,0,0)";}
+ document.querySelectorAll("[data-slide]").forEach((b,i)=>b.classList.toggle("on",i===(slide-1+3)%3));
 }
 function finishPromoLoop(){
- const track=document.querySelector(".fk-promo-track");
- if(slide===3&&track){track.style.transition="none";slide=0;track.style.transform="translate3d(0,0,0)";document.querySelectorAll("[data-slide]").forEach((b,i)=>b.classList.toggle("on",i===0));}
+ const track=document.querySelector(".fk-promo-track");if(!track)return;
+ if(slide===4||slide===0){slide=slide===4?1:3;track.style.transition="none";track.style.transform="translate3d(-"+(slide*20)+"%,0,0)";}
+ document.querySelectorAll("[data-slide]").forEach((b,i)=>b.classList.toggle("on",i===(slide-1+3)%3));
 }
 function closeModal(){document.getElementById("modal-root").innerHTML="";}
 function showProduct(id){

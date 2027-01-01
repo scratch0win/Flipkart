@@ -60,7 +60,7 @@ function render(){
     <section><h3>POLICIES</h3><a href="#privacy" data-footer-info="Privacy Policy">Privacy Policy</a><a href="#terms" data-footer-info="Terms & Conditions">Terms & Conditions</a><a href="#payments" data-footer-info="Payment Information">Payment Information</a></section>
    </div></div>
    <div class="fk-footer-trust"><span>✓ Easy product discovery</span><span>↻ Return information at checkout</span><span>⌕ Customer help</span></div>
-   <div class="fk-footer-bottom"><span>© 2026 Flipkart. All rights reserved.</span><span>Made for a better shopping experience</span></div>
+   <div class="fk-footer-bottom"><span>© ${new Date().getFullYear()} Flipkart. All rights reserved.</span><span>Made for a better shopping experience</span></div>
    
   </footer>
  </div></main>

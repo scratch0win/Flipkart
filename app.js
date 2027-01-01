@@ -88,6 +88,17 @@ function bind(){
  ["search","search-mobile"].forEach(id=>{const el=document.getElementById(id);el?.addEventListener("input",e=>{query=e.target.value;const pos=e.target.selectionStart;render();const next=document.getElementById(id);if(next){next.focus();next.setSelectionRange(pos,pos);}});el?.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();document.getElementById("search-results")?.scrollIntoView({behavior:"smooth",block:"start"});}});});
  document.getElementById("clear-search")?.addEventListener("click",()=>{query="";render();});
  document.querySelectorAll("[data-slide]").forEach(b=>b.addEventListener("click",()=>setSlide(Number(b.dataset.slide))));
+ const promo=document.querySelector(".fk-carousel"),track=document.querySelector(".fk-promo-track");
+ if(promo&&track){
+  let startX=0,lastX=0,dragging=false,moved=false,baseX=0;
+  const width=()=>promo.getBoundingClientRect().width||1;
+  promo.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;startX=e.clientX;lastX=startX;dragging=true;moved=false;baseX=-slide*width();track.style.transition="none";try{promo.setPointerCapture(e.pointerId);}catch{}});
+  promo.addEventListener("pointermove",e=>{if(!dragging)return;lastX=e.clientX;const dx=lastX-startX;if(Math.abs(dx)>7)moved=true;if(moved)track.style.transform="translate3d("+(baseX+dx)+"px,0,0)";});
+  const finish=e=>{if(!dragging)return;dragging=false;const dx=(e.clientX??lastX)-startX;if(moved){if(Math.abs(dx)>Math.max(38,width()*.16))setSlide(slide+(dx<0?1:-1));else{track.style.transition="transform .28s ease";track.style.transform="translate3d(-"+(slide*100/3)+"%,0,0)";}window.__fkPromoDraggedUntil=Date.now()+450;}else{track.style.transition="transform .28s ease";track.style.transform="translate3d(-"+(slide*100/3)+"%,0,0)";}};
+  promo.addEventListener("pointerup",finish);promo.addEventListener("pointercancel",finish);
+  promo.addEventListener("click",e=>{if(Date.now()<(window.__fkPromoDraggedUntil||0)){e.preventDefault();e.stopPropagation();}},true);
+  promo.addEventListener("click",e=>{const link=e.target.closest(".custom-promo-banner-link");if(!link)return;const id=new URL(link.href,location.href).searchParams.get("product");if(!id||!products.some(p=>String(p.id)===String(id)))return;e.preventDefault();history.pushState({fkProduct:id},"",link.href);showProduct(id);window.scrollTo(0,0);},true);
+ }
 }
 function promoSlideMarkup(index, fallbackProduct){
  const promos=[["Party speakers","Up to 60% off","SONY, LG & more","Electronics","🔊"],["Smart watches","Deals you’ll love","Explore top brands","Electronics","⌚"],["Everyday style","Min. 50% off","Fresh fashion picks","Fashion","👟"]];
@@ -181,6 +192,7 @@ async function loadCatalog(){
   }catch(e){console.info("Catalogue preview active; Supabase catalogue is not available.",e);}
  }
  render();
+ const linkedProduct=new URLSearchParams(location.search).get("product");if(linkedProduct&&products.some(p=>String(p.id)===String(linkedProduct)))showProduct(linkedProduct);
 }
 
 function renderAdminLogin(){

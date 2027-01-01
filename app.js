@@ -70,7 +70,7 @@ function render(){
 }
 function toast(msg){const t=document.getElementById("toast");if(!t)return;t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200);}
 function bind(){
- if(timer)clearInterval(timer);timer=setInterval(()=>{if(!promoDragging)setSlide(slide+1);},5500);
+ if(timer)clearInterval(timer);timer=setInterval(()=>{if(!promoDragging)setSlide(slide+1);},2500);
  document.getElementById("set-location")?.addEventListener("click",()=>toast("Delivery location selection will be available with customer accounts."));
  document.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.category;render();window.scrollTo({top:0,behavior:"smooth"});}));
  document.querySelectorAll("[data-wish]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const id=b.dataset.wish;wish=wish.includes(id)?wish.filter(x=>x!==id):[...wish,id];save();render();toast(wish.includes(id)?"Saved to wishlist":"Removed from wishlist");}));
@@ -88,6 +88,7 @@ function bind(){
   const move=e=>{if(!dragging)return;const dx=e.clientX-startX,dy=e.clientY-startY,now=performance.now();velocity=(e.clientX-lastX)/Math.max(1,now-lastTime);lastX=e.clientX;lastTime=now;if(!axis&&Math.max(Math.abs(dx),Math.abs(dy))>6)axis=Math.abs(dx)>Math.abs(dy)*1.05?"x":"y";if(axis==="y"){dragging=false;promoDragging=false;track.style.transition="";return;}if(axis==="x"){moved=true;track.style.transform="translate3d(calc(-"+(slide*20)+"% + "+dx+"px),0,0)";}};
   const finish=e=>{if(!dragging)return;dragging=false;const dx=(e.clientX??lastX)-startX;const flick=Math.abs(velocity)>.32;const threshold=Math.max(26,width()*.09);if(axis==="x"&&(Math.abs(dx)>threshold||flick)){const direction=(Math.abs(dx)>threshold?dx:velocity)<0?1:-1;setSlide(slide+direction);}else settle();if(moved)window.__fkPromoDraggedUntil=Date.now()+500;promoDragging=false;if(timer)clearInterval(timer);timer=setInterval(()=>{if(!promoDragging)setSlide(slide+1);},5500);};
   promo.addEventListener("pointerdown",down,{passive:true});promo.addEventListener("pointermove",move,{passive:true});promo.addEventListener("pointerup",finish);promo.addEventListener("pointercancel",finish);
+  track.addEventListener("transitionend",e=>{if(e.target===track&&e.propertyName==="transform")finishPromoLoop();});
   promo.addEventListener("click",e=>{if(Date.now()<(window.__fkPromoDraggedUntil||0)){e.preventDefault();e.stopImmediatePropagation();}},true);
   promo.addEventListener("click",e=>{const link=e.target.closest(".custom-promo-banner-link");if(!link)return;const id=new URL(link.href,location.href).searchParams.get("product");if(!id||!products.some(p=>String(p.id)===String(id)))return;e.preventDefault();history.pushState({fkProduct:id},"",link.href);showProduct(id);window.scrollTo(0,0);},true);
  }

@@ -92,7 +92,7 @@ function bind(){
 function promoSlideMarkup(index, fallbackProduct){
  const promos=[["Party speakers","Up to 60% off","SONY, LG & more","Electronics","🔊"],["Smart watches","Deals you’ll love","Explore top brands","Electronics","⌚"],["Everyday style","Min. 50% off","Fresh fashion picks","Fashion","👟"]];
  const p=promos[index],custom=(siteBanners["promo_"+(index+1)]?.image_url)||localStorage.getItem("fk-promo-banner-"+index)||"";
- if(custom)const bannerUrl=siteBanners["promo_"+(index+1)]?.action_url||"";return bannerUrl?'<a class="custom-promo-banner-link" href="'+esc(bannerUrl)+'" aria-label="Open linked product"><img class="custom-promo-banner" draggable="false" src="'+esc(custom)+'" alt="Promotional banner '+(index+1)+'"></a>':'<img class="custom-promo-banner" draggable="false" src="'+esc(custom)+'" alt="Promotional banner '+(index+1)+'">';
+ if(custom){const bannerUrl=siteBanners["promo_"+(index+1)]?.action_url||"";return bannerUrl?'<a class="custom-promo-banner-link" href="'+esc(bannerUrl)+'" aria-label="Open linked product"><img class="custom-promo-banner" draggable="false" src="'+esc(custom)+'" alt="Promotional banner '+(index+1)+'"></a>':'<img class="custom-promo-banner" draggable="false" src="'+esc(custom)+'" alt="Promotional banner '+(index+1)+'">';}
  const featuredImage=products.find(x=>x.category===p[3]&&x.image)||fallbackProduct||products.find(x=>x.image);
  return '<div class="carousel-copy"><span>TOP PICKS FOR YOU</span><h2>'+p[0]+'</h2><b>'+p[1]+'</b><small>'+p[2]+'</small><label>EXPLORE THE COLLECTION <i>›</i></label></div><div class="carousel-product"><img draggable="false" src="'+esc(featuredImage?.image||"")+'" alt="'+esc(featuredImage?.name||"Featured product")+'"><span class="carousel-orbit">'+p[4]+'</span></div>';
 }

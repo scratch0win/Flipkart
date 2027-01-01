@@ -1626,3 +1626,71 @@ body.admin-edit-open{overflow:hidden}
 
 /* Product destination field for each promotional banner. */
 .admin-banner-link-label{display:block;margin:12px 0 5px;color:#465468;font-size:11px;font-weight:750}.admin-banner-link-input{display:block;width:100%;min-height:40px;padding:9px 10px;border:1px solid #dce3ec;border-radius:8px;background:#fff;color:#263448;font:inherit;font-size:12px;outline:none}.admin-banner-link-input:focus{border-color:#2874f0;box-shadow:0 0 0 2px #2874f022}.custom-promo-banner-link{display:block;width:100%;height:100%;touch-action:pan-y}.custom-promo-banner-link .custom-promo-banner{display:block;width:100%;height:100%}
+
+
+/* Product gallery layout repair: keep neighbouring slides fully clipped and thumbnails aligned. */
+.pdp2-page .pdp2-gallery{
+  display:block!important;
+  position:relative!important;
+  overflow:hidden!important;
+  padding:12px 0!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:100%!important;
+  background:#fff!important;
+  touch-action:pan-y!important;
+}
+.pdp2-page .pdp2-gallery-track{
+  display:flex!important;
+  flex:0 0 auto!important;
+  max-width:none!important;
+  height:100%!important;
+  align-items:stretch!important;
+}
+.pdp2-page .pdp2-gallery-slide{
+  box-sizing:border-box!important;
+  flex-shrink:0!important;
+  min-width:0!important;
+  padding:0 12px!important;
+  background:#fff!important;
+}
+.pdp2-page .pdp2-gallery-slide img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+}
+.pdp2-page .pdp2-gallery-thumbs{
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:12px!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-height:88px!important;
+  padding:8px 12px 14px!important;
+  box-sizing:border-box!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  scrollbar-width:none!important;
+  overscroll-behavior-x:contain!important;
+}
+.pdp2-page .pdp2-gallery-thumbs::-webkit-scrollbar{display:none!important}
+.pdp2-page .pdp2-gallery-thumbs button{
+  display:block!important;
+  flex:0 0 76px!important;
+  width:76px!important;
+  height:76px!important;
+  min-width:76px!important;
+  box-sizing:border-box!important;
+  padding:4px!important;
+  border:1px solid #e1e5eb!important;
+  border-radius:10px!important;
+  background:#fff!important;
+}
+.pdp2-page .pdp2-gallery-thumbs button.active{border:2px solid #2874f0!important;padding:3px!important}
+.pdp2-page .pdp2-gallery-thumbs img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important}
+@media(max-width:420px){
+  .pdp2-page .pdp2-gallery-thumbs{gap:9px!important;min-height:82px!important}
+  .pdp2-page .pdp2-gallery-thumbs button{flex-basis:68px!important;width:68px!important;height:68px!important;min-width:68px!important}
+}
